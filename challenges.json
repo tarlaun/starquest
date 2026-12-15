@@ -12,10 +12,10 @@
   },
   "packs": [
     {
-      "id": "daily",
-      "name": "Daily Planet",
-      "badge": "Today's 5",
-      "description": "Same 5 label-free global cities for everyone today. Use coastlines, rivers, parks, and building heights to pinpoint each spot.",
+      "id": "global",
+      "name": "Global",
+      "badge": "30 Places",
+      "description": "5 label-free global cities & landforms drawn from a 30-place curated pool. Use terrain, coastlines, parks, and building heights to pinpoint each spot.",
       "mode": "world",
       "dailyCount": 5,
       "scoreHalfDistanceKm": 1600,

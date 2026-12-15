@@ -52,7 +52,7 @@ function getTodayUtcKey() {
 function pickRounds(pack, forceRandom = false) {
   const pool = [...pack.rounds];
   const count = Math.min(pack.dailyCount || 5, pool.length);
-  const seedStr = forceRandom
+  const seedStr = forceRandom || pack.id === 'global'
     ? `${pack.id}-${Date.now()}-${Math.random()}`
     : `${pack.id}-${getTodayUtcKey()}`;
   const rng = mulberry32(hashString(seedStr));
@@ -843,12 +843,11 @@ function buildShareText() {
   const pack = state.currentPack;
   const emojis = state.results.map((r) => r.emoji).join('');
   const totalHints = state.results.reduce((acc, r) => acc + r.hintsUsed, 0);
-  const tag = pack.id === 'daily' ? `Daily (${getTodayUtcKey()})` : pack.name;
   const hintLabel = totalHints === 0 ? 'no hints' : `${totalHints} hint${totalHints > 1 ? 's' : ''}`;
   return [
-    `🛰️ StarQuest ${tag} — ${state.totalScore.toLocaleString()} / 25,000`,
+    `🛰️ StarQuest ${pack.name} — ${state.totalScore.toLocaleString()} / 25,000`,
     `${emojis} (${hintLabel})`,
-    `Can you recognize places from terrain, coastlines & building heights with zero labels?`,
+    `Can you recognize places from colorful vector-tile geometry with zero labels?`,
     `Play: https://starmap.cs.ucr.edu/starquest/`,
   ].join('\n');
 }
@@ -983,7 +982,7 @@ async function bootstrap() {
 
     el('toggle3DBtn').classList.toggle('active', state.is3D);
 
-    startPack('daily', false);
+    startPack('global', true);
     initGuessMap();
 
     el('hintBtn').addEventListener('click', revealHint);
