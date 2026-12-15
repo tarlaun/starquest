@@ -611,7 +611,9 @@ function renderPackButtons() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `pack-btn${state.currentPack?.id === pack.id ? ' active' : ''}`;
-    btn.innerHTML = `<span>${pack.name}</span><span class="pack-badge">${pack.badge}</span>`;
+    btn.innerHTML = pack.badge
+      ? `<span>${pack.name}</span><span class="pack-badge">${pack.badge}</span>`
+      : `<span>${pack.name}</span>`;
     btn.addEventListener('click', () => startPack(pack.id, false));
     nav.appendChild(btn);
   });

@@ -10,7 +10,6 @@
     {
       "id": "global",
       "name": "Global",
-      "badge": "30 Places",
       "description": "5 label-free global cities & landforms drawn from a 30-place curated pool. Use terrain, coastlines, parks, and building heights to pinpoint each spot.",
       "mode": "world",
       "dailyCount": 5,
@@ -537,7 +536,6 @@
     {
       "id": "la-starlet",
       "name": "Starlet Live: LA",
-      "badge": "3.88M Buildings",
       "description": "Powered live by starmap.cs.ucr.edu's Starlet MVT server: height-colored 3.88M buildings, 2025 CAL FIRE damage points, Metro rail, and parks.",
       "mode": "starlet-la",
       "dailyCount": 5,
