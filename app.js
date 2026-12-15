@@ -759,22 +759,6 @@ function showReveal(round, guessCoords, distKm, pts, emoji) {
   el('revealFact').textContent = round.fact;
   el('revealCode').textContent = round.starletCode || '';
 
-  const demoLink = el('exploreDemoLink');
-  const [lng, lat] = round.center;
-  const centerHash = `#center=${lat.toFixed(5)},${lng.toFixed(5)}&zoom=${(round.zoom || 13).toFixed(2)}`;
-  if (state.currentPack.mode === 'starlet-riverside') {
-    const ds = (round.starletLayers || []).map((l) => encodeURIComponent(l.dataset)).join(',');
-    demoLink.href = `../riverside/map.html?datasets=${ds}${centerHash}`;
-    demoLink.textContent = 'Explore Layers in Riverside ↗';
-  } else if (state.currentPack.mode === 'starlet-la') {
-    const ds = (round.starletLayers || []).map((l) => encodeURIComponent(l.dataset)).join(',');
-    demoLink.href = `../demo/?datasets=${ds}${centerHash}`;
-    demoLink.textContent = 'Explore Layers in StarMap ↗';
-  } else {
-    demoLink.href = `../demo/?datasets=states_provinces#center=${lat.toFixed(5)},${lng.toFixed(5)}&zoom=5.50`;
-    demoLink.textContent = 'Explore Region in StarMap ↗';
-  }
-
   const nextBtn = el('nextRoundBtn');
   nextBtn.textContent =
     state.roundIndex + 1 < state.rounds.length ? 'Next Round →' : 'See Final Score →';

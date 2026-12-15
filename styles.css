@@ -119,11 +119,11 @@ body {
 }
 
 .home-pill {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
   text-decoration: none;
-  padding: 6px 9px;
+  padding: 6px 10px;
   border-radius: 9px;
   border: 1px solid transparent;
   transition: 0.15s ease;
@@ -151,14 +151,14 @@ body {
   display: block;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 18px;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .brand-sub {
   display: block;
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--accent);
   font-weight: 600;
 }
@@ -180,14 +180,14 @@ body {
 .pack-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: transparent;
   color: var(--text-soft);
   border: 1px solid transparent;
   border-radius: 10px;
-  padding: 7px 12px;
+  padding: 8px 13px;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -206,9 +206,9 @@ body {
 }
 
 .pack-badge {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--surface-subtle);
   color: var(--muted);
@@ -238,7 +238,7 @@ body {
 }
 
 .stat-label {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -246,7 +246,7 @@ body {
 
 .stat-value {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -275,10 +275,10 @@ body {
 /* ── Top-Left Clue & Telemetry Card ─────────────────────────────────────────── */
 .clue-card {
   position: absolute;
-  top: 78px;
+  top: 82px;
   left: 14px;
   z-index: 15;
-  width: min(370px, calc(100vw - 28px));
+  width: min(415px, calc(100vw - 28px));
   background: var(--panel);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border);
@@ -308,7 +308,7 @@ body {
   align-items: center;
   gap: 6px;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--accent);
@@ -345,9 +345,9 @@ body {
 
 .max-pts-pill {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -384,8 +384,8 @@ body {
 
 .clue-primary {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.48;
+  font-size: 15.5px;
+  line-height: 1.5;
   color: var(--text);
   font-weight: 500;
 }
@@ -393,13 +393,13 @@ body {
 .hints-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .hint-item {
-  font-size: 12.5px;
-  line-height: 1.45;
-  padding: 9px 11px;
+  font-size: 14px;
+  line-height: 1.48;
+  padding: 10px 12px;
   border-radius: 10px;
   background: var(--hint-bg);
   border: 1px solid var(--hint-border);
@@ -409,13 +409,13 @@ body {
 
 .hint-btn {
   width: 100%;
-  padding: 9px 12px;
+  padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid var(--border-bright);
   background: var(--accent-soft);
   color: var(--accent);
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: 0.15s ease;
@@ -454,14 +454,14 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  padding: 8px 12px;
+  gap: 8px 14px;
+  padding: 9px 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--panel);
   backdrop-filter: blur(14px);
   box-shadow: var(--shadow);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-soft);
 }
@@ -469,13 +469,13 @@ body {
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   white-space: nowrap;
 }
 
 .legend-swatch {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 3px;
   border: 1px solid rgba(15, 23, 42, 0.18);
   flex-shrink: 0;
@@ -498,14 +498,14 @@ body {
 }
 
 .ctrl-btn {
-  padding: 9px 13px;
+  padding: 10px 15px;
   border-radius: 11px;
   border: 1px solid var(--border);
   background: var(--panel);
   backdrop-filter: blur(14px);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -561,7 +561,7 @@ body {
 }
 
 .guess-prompt {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-soft);
 }
@@ -599,13 +599,13 @@ body {
 
 .guess-submit-btn {
   width: 100%;
-  padding: 11px 14px;
+  padding: 12px 16px;
   border: none;
   border-radius: 10px;
   background: var(--accent);
   color: var(--accent-contrast);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.15s ease;
@@ -642,13 +642,13 @@ body {
 .summary-card,
 .about-card {
   position: relative;
-  width: min(680px, 100%);
+  width: min(720px, 100%);
   max-height: 92vh;
   overflow-y: auto;
   background: var(--panel-solid);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 20px;
+  padding: 22px;
   box-shadow: 0 28px 80px rgba(15, 23, 42, 0.35);
   display: flex;
   flex-direction: column;
@@ -665,7 +665,7 @@ body {
 .reveal-kicker,
 .summary-kicker {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--accent);
@@ -674,13 +674,13 @@ body {
 .reveal-title {
   margin: 4px 0 2px;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.2;
 }
 
 .reveal-subtitle {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15.5px;
   color: var(--muted);
 }
 
@@ -688,7 +688,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 10px 16px;
   border-radius: 12px;
   background: var(--accent-soft);
   border: 1px solid var(--border-bright);
@@ -696,18 +696,18 @@ body {
 }
 
 .reveal-emoji {
-  font-size: 24px;
+  font-size: 28px;
 }
 
 .reveal-pts {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--accent);
 }
 
 .reveal-dist {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
@@ -735,7 +735,7 @@ body {
 }
 
 .insight-label {
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -744,8 +744,8 @@ body {
 
 .insight-text {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.48;
+  font-size: 15.5px;
+  line-height: 1.5;
   color: var(--text-soft);
 }
 
@@ -757,12 +757,12 @@ body {
   background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 8px 10px;
+  padding: 9px 12px;
 }
 
 .code-box code {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--code-text);
   overflow-x: auto;
   white-space: nowrap;
@@ -780,7 +780,14 @@ body {
   flex-shrink: 0;
 }
 
-.reveal-actions,
+.reveal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .summary-actions,
 .about-links {
   display: flex;
@@ -791,13 +798,13 @@ body {
 }
 
 .primary-btn {
-  padding: 11px 18px;
+  padding: 12px 20px;
   border: none;
   border-radius: 10px;
   background: var(--accent);
   color: var(--accent-contrast);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
@@ -808,13 +815,13 @@ body {
 }
 
 .secondary-btn {
-  padding: 10px 15px;
+  padding: 11px 16px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
