@@ -1,0 +1,796 @@
+{
+  "version": "1.1.0",
+  "starletEndpoints": {
+    "la": {
+      "localPrefix": "/demo/t",
+      "remoteFallback": "https://starmap.cs.ucr.edu/demo/t"
+    },
+    "riverside": {
+      "localPrefix": "/riverside/t",
+      "remoteFallback": "https://starmap.cs.ucr.edu/riverside/t"
+    }
+  },
+  "packs": [
+    {
+      "id": "daily",
+      "name": "Daily Planet",
+      "badge": "Today's 5",
+      "description": "Same 5 label-free global cities for everyone today. Use coastlines, rivers, parks, and building heights to pinpoint each spot.",
+      "mode": "world",
+      "dailyCount": 5,
+      "scoreHalfDistanceKm": 1600,
+      "searchRadiusKm": 220,
+      "guessMap": {
+        "center": [12, 22],
+        "zoom": 1.35,
+        "minZoom": 1
+      },
+      "rounds": [
+        {
+          "id": "barcelona-eixample",
+          "name": "Eixample, Barcelona",
+          "country": "Spain",
+          "center": [2.1649, 41.3917],
+          "zoom": 14.1,
+          "minZoom": 11.4,
+          "pitch": 30,
+          "bearing": -15,
+          "clue": "Square city blocks with chamfered corners sliced by a long diagonal avenue. Zoom out to spot the curved coastline to the southeast.",
+          "hints": [
+            "Western Mediterranean: Major port city on Spain's northeast coast, south of the Pyrenees.",
+            "Search Zone: Catalonia coast — look for the grid inland from Port Vell & Montjuïc."
+          ],
+          "fact": "Ildefons Cerdà's 1859 Eixample grid uses uniform octagonal blocks to bring sunlight and airflow to every street corner.",
+          "starletCode": "starlet.render(dataset='osm_buildings', bbox=[2.14, 41.38, 2.19, 41.41], z=15)"
+        },
+        {
+          "id": "venice-lagoon",
+          "name": "Historic Centre, Venice",
+          "country": "Italy",
+          "center": [12.3326, 45.4371],
+          "zoom": 13.7,
+          "minZoom": 11.2,
+          "pitch": 20,
+          "bearing": 10,
+          "clue": "Car-free island cluster split by a wide S-shaped canal. Zoom out to see a single long causeway linking it to the mainland.",
+          "hints": [
+            "Northern Italy: Sitting inside a crescent lagoon at the top of the Adriatic Sea.",
+            "Search Zone: Veneto coast — look northeast of Padua and east of Mestre."
+          ],
+          "fact": "Without road networks or street labels, Venice stands out through its inverse figure-ground: winding canals replace streets entirely.",
+          "starletCode": "starlet.render(dataset='osm_water_polygons', bbox=[12.30, 45.42, 12.36, 45.45], z=14)"
+        },
+        {
+          "id": "manhattan-midtown",
+          "name": "Midtown & Central Park, New York",
+          "country": "USA",
+          "center": [-73.9735, 40.7644],
+          "zoom": 13.4,
+          "minZoom": 11.0,
+          "pitch": 40,
+          "bearing": 29,
+          "clue": "Tall blue-violet skyscrapers framing a giant rectangular green park between two parallel rivers.",
+          "hints": [
+            "US East Coast: Narrow island wedged between the Hudson and East Rivers.",
+            "Search Zone: New York Metro — pinpoint the southern edge of Central Park."
+          ],
+          "fact": "Height-colored building extrusions make Midtown's skyscrapers pop immediately against Central Park's open green rectangle.",
+          "starletCode": "starlet.render(dataset='nyc_buildings', extrude='height', z=14)"
+        },
+        {
+          "id": "paris-cite",
+          "name": "Île de la Cité, Paris",
+          "country": "France",
+          "center": [2.347, 48.8548],
+          "zoom": 13.9,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A boat-shaped river island connected by multiple short bridges, surrounded by star-shaped avenue roundabouts.",
+          "hints": [
+            "Western Europe: Capital city bisected by a curving S-bend river in northern France.",
+            "Search Zone: Île-de-France — look at the central island along the Seine."
+          ],
+          "fact": "Haussmann's radial boulevards and closed-courtyard blocks create a classic European urban signature even with zero street names.",
+          "starletCode": "starlet.render(dataset='france_buildings', bbox=[2.32, 48.84, 2.37, 48.87], z=15)"
+        },
+        {
+          "id": "dubai-palm",
+          "name": "Palm Jumeirah, Dubai",
+          "country": "UAE",
+          "center": [55.1385, 25.1124],
+          "zoom": 12.8,
+          "minZoom": 10.6,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "An unmistakable palm-shaped artificial peninsula protected by a curved offshore crescent breakwater.",
+          "hints": [
+            "Middle East: Along the southern shore of the Persian Gulf.",
+            "Search Zone: Northern UAE coast — look southwest of Dubai Creek."
+          ],
+          "fact": "Engineered coastlines stand out at low zoom levels, making them great benchmarks for quadtree tile partitioning.",
+          "starletCode": "starlet.partition(dataset='coastlines', strategy='quadtree', max_bytes=65536)"
+        },
+        {
+          "id": "tokyo-palace",
+          "name": "Imperial Palace & Marunouchi, Tokyo",
+          "country": "Japan",
+          "center": [139.754, 35.684],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A massive green park ringed by historic water moats, sitting right beside dense purple rail corridors and high-rises.",
+          "hints": [
+            "East Asia: Megacity on a large sheltered bay on Japan's main island (Honshu).",
+            "Search Zone: Central Tokyo — look just west of Tokyo Bay near Chiyoda."
+          ],
+          "fact": "Edo-era castle moats preserved inside modern Tokyo create a sharp contrast between historic water rings and dense high-rise blocks.",
+          "starletCode": "starlet.render(dataset='tokyo_buildings', bbox=[139.73, 35.67, 139.78, 35.70], z=14)"
+        },
+        {
+          "id": "amsterdam-canals",
+          "name": "Grachtengordel, Amsterdam",
+          "country": "Netherlands",
+          "center": [4.8952, 52.3695],
+          "zoom": 14.0,
+          "minZoom": 11.4,
+          "pitch": 20,
+          "bearing": 0,
+          "clue": "Concentric semi-circular canals fanning outward like tree rings from a wide northern waterfront.",
+          "hints": [
+            "Northwestern Europe: Low-lying canal city near the North Sea in the Netherlands.",
+            "Search Zone: North Holland — south of the IJ waterway, centered on the historic ring."
+          ],
+          "fact": "The 17th-century canal ring forms concentric half-rings of blue waterways and narrow row-house blocks.",
+          "starletCode": "starlet.render(dataset='nl_waterways', bbox=[4.87, 52.35, 4.92, 52.39], z=15)"
+        },
+        {
+          "id": "dc-pentagon",
+          "name": "The Pentagon & Potomac, Arlington",
+          "country": "USA",
+          "center": [-77.0559, 38.871],
+          "zoom": 14.3,
+          "minZoom": 11.4,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A giant five-sided building with concentric rings flanked by sweeping highway loops beside a wide river.",
+          "hints": [
+            "US Mid-Atlantic: Just across the Potomac River from the US capital.",
+            "Search Zone: Northern Virginia / DC border — look southwest of the National Mall."
+          ],
+          "fact": "Massive single-footprint civic buildings are classic stress tests for vector-tile clipping algorithms like Starlet.",
+          "starletCode": "starlet.inspect(dataset='us_buildings', filter='area_m2 > 100000')"
+        },
+        {
+          "id": "sf-goldengate",
+          "name": "Golden Gate Strait, San Francisco",
+          "country": "USA",
+          "center": [-122.4783, 37.8199],
+          "zoom": 12.9,
+          "minZoom": 10.8,
+          "pitch": 25,
+          "bearing": 15,
+          "clue": "A single long highway bridge crossing a narrow ocean strait between green headlands and a dense peninsula city.",
+          "hints": [
+            "US West Coast: Northern California bay entrance linking a city peninsula to Marin County.",
+            "Search Zone: Bay Area — look at the narrow western mouth of San Francisco Bay."
+          ],
+          "fact": "Coastal chokepoints produce dramatic density contrast—from zero buildings on green headlands to tight blocks south of the Presidio.",
+          "starletCode": "starlet.render(dataset='ca_coastline', bbox=[-122.52, 37.78, -122.44, 37.85], z=13)"
+        },
+        {
+          "id": "giza-plateau",
+          "name": "Giza Plateau Edge, Greater Cairo",
+          "country": "Egypt",
+          "center": [31.1342, 29.9792],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 35,
+          "bearing": 0,
+          "clue": "Dense urban blocks ending abruptly along a desert ridge next to three giant collinear square footprints.",
+          "hints": [
+            "North Africa: Western edge of a huge Nile River metropolis.",
+            "Search Zone: Greater Cairo — look west of the Nile on the desert edge."
+          ],
+          "fact": "In pure vector geometry, ancient monumental squares sit just meters away from one of the densest urban grids on the continent.",
+          "starletCode": "starlet.render(dataset='egypt_landmarks', bbox=[31.11, 29.96, 31.16, 30.00], z=14)"
+        },
+        {
+          "id": "singapore-marina",
+          "name": "Marina Bay, Singapore",
+          "country": "Singapore",
+          "center": [103.8585, 1.2834],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "An enclosed harbor basin ringed by reclaimed waterfront gardens, curved bridges, and tall coastal towers.",
+          "hints": [
+            "Southeast Asia: Island city-state at the southern tip of the Malay Peninsula (~1.3° N).",
+            "Search Zone: Southern Singapore coast — look inside the Marina Barrage bay."
+          ],
+          "fact": "Reclaimed bayfront land creates crisp geometric seawalls and green parks easily separated in MVT layers.",
+          "starletCode": "starlet.render(dataset='sg_buildings', bbox=[103.84, 1.27, 103.88, 1.30], z=15)"
+        },
+        {
+          "id": "sydney-harbour",
+          "name": "Sydney Harbour & Bennelong Point",
+          "country": "Australia",
+          "center": [151.213, -33.8568],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": -15,
+          "clue": "A jagged, multi-cove harbor crossed by an iconic curved bridge right beside a pointed waterfront headland park.",
+          "hints": [
+            "Oceania: Australia's largest harbor city on the Tasman Sea coast.",
+            "Search Zone: New South Wales coast — look at Port Jackson / Circular Quay."
+          ],
+          "fact": "Intricate coastlines pack huge perimeter detail into small areas—ideal for demonstrating Starlet MVT simplification.",
+          "starletCode": "starlet.simplify(dataset='au_coast', tolerance='adaptive')"
+        },
+        {
+          "id": "rio-copacabana",
+          "name": "Copacabana & Lagoa, Rio de Janeiro",
+          "country": "Brazil",
+          "center": [-43.196, -22.9711],
+          "zoom": 13.1,
+          "minZoom": 10.8,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A sweeping ocean beach arc backed by a round coastal lagoon and steep, empty green mountain peaks.",
+          "hints": [
+            "South America: Atlantic coastal metropolis famous for dramatic mountains inside the city.",
+            "Search Zone: Southeastern Brazil — look along the southern beaches of Guanabara Bay."
+          ],
+          "fact": "Rio's steep granite peaks create sharp 'holes' inside the urban footprint layer where no buildings or roads exist.",
+          "starletCode": "starlet.render(dataset='br_buildings', bbox=[-43.22, -22.99, -43.17, -22.95], z=14)"
+        },
+        {
+          "id": "istanbul-horn",
+          "name": "Golden Horn & Bosphorus, Istanbul",
+          "country": "Turkey",
+          "center": [28.976, 41.0151],
+          "zoom": 13.4,
+          "minZoom": 10.8,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A curved horn-shaped inlet meeting a wide north-south maritime strait that divides two dense peninsulas.",
+          "hints": [
+            "Eurasia: Transcontinental city straddling the strait between the Black Sea and Sea of Marmara.",
+            "Search Zone: Northwestern Turkey — look at the southern mouth of the Bosphorus."
+          ],
+          "fact": "Waterway geometry alone makes the confluence of the Golden Horn and Bosphorus one of Eurasia's clearest geographic landmarks.",
+          "starletCode": "starlet.render(dataset='tr_water', bbox=[28.94, 41.00, 29.01, 41.04], z=14)"
+        },
+        {
+          "id": "mexico-chapultepec",
+          "name": "Chapultepec & Reforma, Mexico City",
+          "country": "Mexico",
+          "center": [-99.1819, 19.4204],
+          "zoom": 13.6,
+          "minZoom": 11.0,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A huge green forest park inside a massive landlocked grid, entered by a grand diagonal boulevard with roundabouts.",
+          "hints": [
+            "North America: High-altitude capital valley in central Mexico.",
+            "Search Zone: Central Mexico City — look west of the historic Zócalo along Paseo de la Reforma."
+          ],
+          "fact": "Comparing street angles around Chapultepec shows multiple historical urban grids colliding along Paseo de la Reforma.",
+          "starletCode": "starlet.render(dataset='mx_roads', bbox=[-99.21, 19.40, -99.15, 19.44], z=14)"
+        },
+        {
+          "id": "lisbon-tagus",
+          "name": "Baixa & Tagus Riverfront, Lisbon",
+          "country": "Portugal",
+          "center": [-9.1393, 38.7117],
+          "zoom": 13.6,
+          "minZoom": 11.0,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A crisp rectangular grid valley squeezed between steep hills and a wide sunlit Atlantic river estuary.",
+          "hints": [
+            "Iberian Peninsula: Westernmost capital city in continental Europe along the Tagus mouth.",
+            "Search Zone: Central Portugal coast — look where the Tagus widens into the Mar da Palha."
+          ],
+          "fact": "Rebuilt after the 1755 earthquake, Lisbon's Pombaline grid stands out sharply against the organic medieval hillside streets beside it.",
+          "starletCode": "starlet.render(dataset='pt_buildings', bbox=[-9.16, 38.70, -9.11, 38.73], z=14)"
+        },
+        {
+          "id": "kyoto-imperial",
+          "name": "Imperial Park & Kamo River, Kyoto",
+          "country": "Japan",
+          "center": [135.7681, 35.0212],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A rigid north-south street grid filling a forested mountain bowl, split by a straight river corridor.",
+          "hints": [
+            "East Asia: Historic inland capital in Japan's Kansai region, northeast of Osaka.",
+            "Search Zone: Kyoto Basin — look southwest of Lake Biwa."
+          ],
+          "fact": "Terrain hillshading clearly reveals the ring of forested mountains cradling Kyoto's 8th-century orthogonal grid.",
+          "starletCode": "starlet.render(dataset='jp_kyoto', bbox=[135.74, 35.00, 135.79, 35.04], z=14)"
+        },
+        {
+          "id": "capetown-bowl",
+          "name": "City Bowl & Table Mountain, Cape Town",
+          "country": "South Africa",
+          "center": [18.4241, -33.935],
+          "zoom": 13.0,
+          "minZoom": 10.6,
+          "pitch": 35,
+          "bearing": 0,
+          "clue": "A massive flat-topped green mountain ridge rising directly behind coastal shipping docks and dense city blocks.",
+          "hints": [
+            "Southern Africa: Dramatic coastal city near the southwestern tip of the continent.",
+            "Search Zone: Western Cape — look north of False Bay along Table Bay."
+          ],
+          "fact": "Elevation hillshade exposes the dramatic cliff wall of Table Mountain curving right around the urban basin.",
+          "starletCode": "starlet.render(dataset='za_capetown', bbox=[18.39, -33.97, 18.46, -33.90], z=13)"
+        },
+        {
+          "id": "hongkong-harbour",
+          "name": "Victoria Harbour & Kowloon, Hong Kong",
+          "country": "China",
+          "center": [114.172, 22.29],
+          "zoom": 13.4,
+          "minZoom": 10.8,
+          "pitch": 40,
+          "bearing": 0,
+          "clue": "Towering violet-blue skyscrapers packed onto narrow coastal shelves facing each other across a busy strait.",
+          "hints": [
+            "East Asia: Deep-water port city at the mouth of the Pearl River Delta.",
+            "Search Zone: South China coast — look between Kowloon Peninsula and Victoria Peak."
+          ],
+          "fact": "Extreme vertical building density squeezed between steep forested peaks and harbor piers is unmistakable in 3D.",
+          "starletCode": "starlet.render(dataset='hk_buildings', extrude='height', z=14)"
+        },
+        {
+          "id": "stockholm-gamlastan",
+          "name": "Gamla Stan & Riddarfjärden, Stockholm",
+          "country": "Sweden",
+          "center": [18.0707, 59.3251],
+          "zoom": 13.5,
+          "minZoom": 10.8,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "Dense historic islands linked by bridges and rail spans where a freshwater lake meets a coastal archipelago.",
+          "hints": [
+            "Northern Europe: Nordic capital built across 14 islands on the Baltic Sea coast.",
+            "Search Zone: Eastern Sweden — look where Lake Mälaren meets the Baltic archipelago."
+          ],
+          "fact": "Stockholm's island geometry creates dramatic water-to-land ratios across every zoom tile.",
+          "starletCode": "starlet.render(dataset='se_water', bbox=[18.03, 59.31, 18.11, 59.34], z=14)"
+        },
+        {
+          "id": "prague-vltava",
+          "name": "Vltava River Bend, Prague",
+          "country": "Czechia",
+          "center": [14.4114, 50.0875],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A sweeping U-shaped river bend dotted with slender island parks and historic bridges beneath a fortified ridge.",
+          "hints": [
+            "Central Europe: Landlocked capital in the heart of Bohemia.",
+            "Search Zone: Central Czechia — follow the Vltava River north toward the Elbe."
+          ],
+          "fact": "Organic medieval street blocks curve along the river meanders while hillside parks frame the castle ridge.",
+          "starletCode": "starlet.render(dataset='cz_prague', bbox=[14.38, 50.07, 14.44, 50.11], z=14)"
+        },
+        {
+          "id": "athens-acropolis",
+          "name": "Acropolis & Basin, Athens",
+          "country": "Greece",
+          "center": [23.7257, 37.9715],
+          "zoom": 13.9,
+          "minZoom": 11.2,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A rocky forested hill island surrounded by an enormous, dense Mediterranean grid near a coastal port.",
+          "hints": [
+            "Southeastern Europe: Mediterranean cradle capital overlooking the Saronic Gulf.",
+            "Search Zone: Attica Peninsula — look inland just northeast of Piraeus harbor."
+          ],
+          "fact": "Hillshading isolates the limestone Acropolis rock right inside one of Europe's densest low-rise building carpets.",
+          "starletCode": "starlet.render(dataset='gr_athens', bbox=[23.70, 37.95, 23.75, 37.99], z=14)"
+        },
+        {
+          "id": "rome-tiber",
+          "name": "Tiber Bend & Colosseum, Rome",
+          "country": "Italy",
+          "center": [12.4829, 41.8947],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "An elliptical monument footprint and rectangular ancient circus park beside a twisting S-curve river.",
+          "hints": [
+            "Southern Europe: Capital city in central Italy, ~25 km inland from the Tyrrhenian Sea.",
+            "Search Zone: Lazio region — look along the central bends of the Tiber River."
+          ],
+          "fact": "Even without labels, the elliptical Colosseum and elongated Circus Maximus park stand out in raw vector footprints.",
+          "starletCode": "starlet.render(dataset='it_rome', bbox=[12.45, 41.88, 12.51, 41.91], z=14)"
+        },
+        {
+          "id": "vancouver-stanley",
+          "name": "Stanley Park & Coal Harbour, Vancouver",
+          "country": "Canada",
+          "center": [-123.135, 49.295],
+          "zoom": 13.2,
+          "minZoom": 10.8,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A huge forested green peninsula jutting into a deep inlet, wired to a glass skyscraper grid by a single bridge.",
+          "hints": [
+            "Pacific Northwest: Major Canadian coastal port backed by the Coast Mountains.",
+            "Search Zone: Southwestern British Columbia — look across the Strait of Georgia from Vancouver Island."
+          ],
+          "fact": "The contrast between Stanley Park's emerald forest and Downtown's tall blue towers makes an unmistakable spatial boundary.",
+          "starletCode": "starlet.render(dataset='ca_vancouver', bbox=[-123.17, 49.27, -123.10, 49.32], z=13)"
+        },
+        {
+          "id": "honolulu-waikiki",
+          "name": "Waikiki & Diamond Head, Honolulu",
+          "country": "USA",
+          "center": [-157.815, 21.268],
+          "zoom": 13.3,
+          "minZoom": 10.8,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A round volcanic crater cone rising beside golden beach arcs, a straight drainage canal, and coastal towers.",
+          "hints": [
+            "Central Pacific: Tropical volcanic island capital in the mid-Pacific.",
+            "Search Zone: Southern shore of Oahu — look east of Pearl Harbor."
+          ],
+          "fact": "Terrarium hillshade reveals the circular tuff crater of Diamond Head right beside Waikiki's beach-hugging high-rises.",
+          "starletCode": "starlet.render(dataset='hi_oahu', bbox=[-157.85, 21.24, -157.78, 21.30], z=13)"
+        },
+        {
+          "id": "buenosaires-madero",
+          "name": "Puerto Madero & Microcentro, Buenos Aires",
+          "country": "Argentina",
+          "center": [-58.368, -34.608],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "Four rectangular brick-era dock basins lined up parallel to a wide muddy estuary next to a razor-straight avenue.",
+          "hints": [
+            "South America: Huge Atlantic-estuary capital on the southern bank of the Río de la Plata.",
+            "Search Zone: Eastern Argentina — look opposite Uruguay across the Río de la Plata."
+          ],
+          "fact": "The four linear dock basins of Puerto Madero form one of South America's clearest waterfront vector signatures.",
+          "starletCode": "starlet.render(dataset='ar_ba', bbox=[-58.40, -34.63, -58.34, -34.58], z=14)"
+        },
+        {
+          "id": "seoul-namsan",
+          "name": "Namsan Peak & Myeongdong, Seoul",
+          "country": "South Korea",
+          "center": [126.9882, 37.5512],
+          "zoom": 13.4,
+          "minZoom": 10.8,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A steep forested mountain island rising right inside a sea of tall skyscrapers north of a massive river.",
+          "hints": [
+            "East Asia: Megacity bisected by the wide Han River on the Korean Peninsula.",
+            "Search Zone: Northwestern South Korea — look north of the Han River bend."
+          ],
+          "fact": "Hillshading highlights Namsan's green mountain topography emerging straight out of central Seoul's dense transit grid.",
+          "starletCode": "starlet.render(dataset='kr_seoul', bbox=[126.95, 37.52, 127.02, 37.58], z=13)"
+        },
+        {
+          "id": "florence-arno",
+          "name": "Arno River & Historic Core, Florence",
+          "country": "Italy",
+          "center": [11.2558, 43.7696],
+          "zoom": 14.0,
+          "minZoom": 11.4,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "Tight terracotta-height courtyard blocks bisected by a straight river with historic bridges and a star-walled hill.",
+          "hints": [
+            "Southern Europe: Renaissance heartland city in northern Tuscany.",
+            "Search Zone: Central Italy — look inland between Bologna and Siena."
+          ],
+          "fact": "Consistent low-to-mid-rise heights keep Florence's historic center visually uniform around the monumental cathedral footprint.",
+          "starletCode": "starlet.render(dataset='it_florence', bbox=[11.23, 43.75, 11.28, 43.79], z=14)"
+        },
+        {
+          "id": "santorini-caldera",
+          "name": "Caldera Rim, Santorini",
+          "country": "Greece",
+          "center": [25.4315, 36.4166],
+          "zoom": 12.7,
+          "minZoom": 10.5,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A crescent-shaped volcanic island surrounding a submerged sea caldera with white-grid cliffside villages.",
+          "hints": [
+            "Eastern Mediterranean: Southernmost island of the Cyclades in the Aegean Sea.",
+            "Search Zone: Southern Aegean — look north of Crete."
+          ],
+          "fact": "Terrain shading and coastline polygons together capture the submerged volcanic caldera shape instantly.",
+          "starletCode": "starlet.render(dataset='gr_cyclades', bbox=[25.32, 36.32, 25.50, 36.49], z=13)"
+        },
+        {
+          "id": "reykjavik-harbour",
+          "name": "Old Harbour & Tjörnin, Reykjavik",
+          "country": "Iceland",
+          "center": [-21.9426, 64.1466],
+          "zoom": 13.4,
+          "minZoom": 10.8,
+          "pitch": 20,
+          "bearing": 0,
+          "clue": "Low-rise Nordic blocks and an oval downtown pond on a jagged sub-arctic peninsula facing volcanic islands.",
+          "hints": [
+            "North Atlantic: World's northernmost capital of a sovereign state (~64° N).",
+            "Search Zone: Southwestern Iceland — look along Faxaflói Bay."
+          ],
+          "fact": "Sub-arctic coastal cities show sparse, low-rise footprint densities framed by jagged lava coastlines and harbor breakwaters.",
+          "starletCode": "starlet.render(dataset='is_reykjavik', bbox=[-21.98, 64.12, -21.90, 64.17], z=13)"
+        }
+      ]
+    },
+    {
+      "id": "la-starlet",
+      "name": "Starlet Live: LA",
+      "badge": "3.88M Buildings",
+      "description": "Powered live by starmap.cs.ucr.edu's Starlet MVT server: height-colored 3.88M buildings, 2025 CAL FIRE damage points, Metro rail, and parks.",
+      "mode": "starlet-la",
+      "dailyCount": 5,
+      "scoreHalfDistanceKm": 12,
+      "searchRadiusKm": 8,
+      "guessMap": {
+        "center": [-118.24, 34.04],
+        "zoom": 9.6,
+        "minZoom": 8.5
+      },
+      "rounds": [
+        {
+          "id": "la-lax",
+          "name": "Los Angeles International Airport (LAX)",
+          "country": "Los Angeles, CA",
+          "center": [-118.4085, 33.9416],
+          "zoom": 13.6,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "la_parks", "label": "Parks & Open Space", "color": "#52b788", "opacity": 0.65 },
+            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "opacity": 0.9 },
+            { "dataset": "la_metro_stations", "label": "Metro Stations", "color": "#db2777", "opacity": 0.95 }
+          ],
+          "clue": "Starlet Live: A horseshoe of wide terminal buildings framed by parallel east-west runways near the ocean dunes.",
+          "hints": [
+            "Westside Coast: Look along the Santa Monica Bay shoreline south of Marina del Rey.",
+            "Search Zone: Westchester / El Segundo — find the major international airport."
+          ],
+          "fact": "Served directly from Starlet 0.5's 3.88M-record `la_buildings` Parquet + MVT pyramid on ec-dn.",
+          "starletCode": "curl https://starmap.cs.ucr.edu/demo/t/la_buildings/14/2802/6548.mvt"
+        },
+        {
+          "id": "la-dtla",
+          "name": "Downtown LA & Bunker Hill",
+          "country": "Los Angeles, CA",
+          "center": [-118.2518, 34.0522],
+          "zoom": 14.1,
+          "minZoom": 11.5,
+          "pitch": 45,
+          "bearing": -18,
+          "starletLayers": [
+            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "extrude": true, "opacity": 0.92 },
+            { "dataset": "la_metro_lines", "label": "Metro Rail Lines", "color": "#7c3aed", "opacity": 0.95 },
+            { "dataset": "la_metro_stations", "label": "Metro Stations", "color": "#db2777", "opacity": 0.95 }
+          ],
+          "clue": "Starlet Live: Purple Metro rail lines converging into the tallest cluster of violet/blue skyscrapers in the basin.",
+          "hints": [
+            "Central Basin: Look where all major LA Metro lines and freeways intersect west of the LA River.",
+            "Search Zone: Downtown Los Angeles — center of the historic street grid."
+          ],
+          "fact": "Starlet preserves `height` inside vector tiles so the browser can color and extrude 3D skylines dynamically.",
+          "starletCode": "starlet serve --data datasets_v5 --port 8765  # layer: la_buildings (3,879,476 polygons)"
+        },
+        {
+          "id": "la-eaton-fire",
+          "name": "Altadena (2025 Eaton Fire Zone)",
+          "country": "Los Angeles County, CA",
+          "center": [-118.1312, 34.1897],
+          "zoom": 13.1,
+          "minZoom": 11.0,
+          "pitch": 20,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "la_fire_history", "label": "Wildfire Perimeters", "color": "#f97316", "opacity": 0.25 },
+            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#64748b", "heightColor": true, "opacity": 0.78 },
+            { "dataset": "la_fire_damage", "label": "2025 Fire Inspections", "color": "#dc2626", "damageColor": true, "opacity": 0.95 }
+          ],
+          "clue": "Starlet Live: Thousands of red/amber 2025 CAL FIRE inspection points along a straight northern foothill boundary.",
+          "hints": [
+            "San Gabriel Foothills: Look at the northern mountain edge of the San Gabriel Valley.",
+            "Search Zone: North of Pasadena — residential foothills below Eaton Canyon."
+          ],
+          "fact": "Coloring `la_fire_damage` by inspection category (Destroyed red → No damage teal) shows wildfire impact at parcel scale.",
+          "starletCode": "catalyst.query('Show 2025 fire damage inspections inside historical wildfire perimeters')"
+        },
+        {
+          "id": "la-dodger",
+          "name": "Dodger Stadium & Elysian Park",
+          "country": "Los Angeles, CA",
+          "center": [-118.24, 34.0739],
+          "zoom": 14.0,
+          "minZoom": 11.5,
+          "pitch": 30,
+          "bearing": 15,
+          "starletLayers": [
+            { "dataset": "la_parks", "label": "Parks & Open Space", "color": "#52b788", "opacity": 0.65 },
+            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "opacity": 0.9 },
+            { "dataset": "la_bikeways", "label": "Bikeways", "color": "#0d9488", "opacity": 0.85 }
+          ],
+          "clue": "Starlet Live: A large curved stadium footprint sitting inside a green hillside park just north of a dense urban core.",
+          "hints": [
+            "Central LA: Immediately north of Downtown LA and just west of the Los Angeles River.",
+            "Search Zone: Elysian Park / Chavez Ravine — major baseball stadium surrounded by parking loops."
+          ],
+          "fact": "Vector-tile filtering lets StarMap render 3,020 park polygons alongside 3.88M building footprints in milliseconds.",
+          "starletCode": "curl https://starmap.cs.ucr.edu/demo/t/la_parks/14/2814/6534.mvt"
+        },
+        {
+          "id": "la-longbeach",
+          "name": "Port of Long Beach & Terminal Island",
+          "country": "Los Angeles County, CA",
+          "center": [-118.215, 33.754],
+          "zoom": 13.0,
+          "minZoom": 10.8,
+          "pitch": 20,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "opacity": 0.9 },
+            { "dataset": "la_bikeways", "label": "Bikeways", "color": "#0d9488", "opacity": 0.85 },
+            { "dataset": "la_quakes", "label": "Earthquakes M2.5+", "color": "#d97706", "opacity": 0.9 }
+          ],
+          "clue": "Starlet Live: Rectangular cargo piers jutting into blue harbor water with large low-rise industrial warehouse footprints.",
+          "hints": [
+            "Southern LA Coast: Major deep-water harbor complex on San Pedro Bay.",
+            "Search Zone: San Pedro / Long Beach Harbor — look south of the 405 & 710 freeways."
+          ],
+          "fact": "Combining `la_buildings`, `la_bikeways`, and `la_quakes` shows how Starlet streams polygons, lines, and points together.",
+          "starletCode": "starlet.datasets(['la_buildings', 'la_bikeways', 'la_quakes'])"
+        }
+      ]
+    },
+    {
+      "id": "riverside-starlet",
+      "name": "Starlet Live: Riverside",
+      "badge": "160+ Layers",
+      "description": "Explore Inland Empire live vector tiles from StarMap's Riverside County repository: campuses, solar fields, runways, and faults.",
+      "mode": "starlet-riverside",
+      "dailyCount": 5,
+      "scoreHalfDistanceKm": 22,
+      "searchRadiusKm": 14,
+      "guessMap": {
+        "center": [-116.65, 33.76],
+        "zoom": 8.4,
+        "minZoom": 7.5
+      },
+      "rounds": [
+        {
+          "id": "riv-ucr",
+          "name": "UC Riverside Campus",
+          "country": "Riverside, CA",
+          "center": [-117.3281, 33.9737],
+          "zoom": 14.1,
+          "minZoom": 11.4,
+          "pitch": 30,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "county_parks", "label": "County Parks", "color": "#52b788", "opacity": 0.6 },
+            { "dataset": "building_footprints", "label": "Building Footprints", "color": "#2563eb", "opacity": 0.9 },
+            { "dataset": "centerlines", "label": "Road Centerlines", "color": "#64748b", "opacity": 0.55 }
+          ],
+          "clue": "Starlet Live: Clustered academic quadrangle buildings nestled next to green foothill open space and a curved freeway interchange.",
+          "hints": [
+            "Western Riverside County: Eastern side of the City of Riverside below Box Springs Mountain.",
+            "Search Zone: University area along I-215 / SR-60 — home of StarMap & Starlet!"
+          ],
+          "fact": "StarMap, Starlet, and Catalyst are developed at UC Riverside's Big Data Lab—right inside these exact tiles.",
+          "starletCode": "curl https://starmap.cs.ucr.edu/riverside/t/api/datasets"
+        },
+        {
+          "id": "riv-march",
+          "name": "March Air Reserve Base",
+          "country": "Moreno Valley / Riverside, CA",
+          "center": [-117.2595, 33.8807],
+          "zoom": 13.2,
+          "minZoom": 11.0,
+          "pitch": 20,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "airport_runways", "label": "Airport Runways", "color": "#475569", "opacity": 0.95 },
+            { "dataset": "building_footprints", "label": "Building Footprints", "color": "#2563eb", "opacity": 0.85 },
+            { "dataset": "centerlines", "label": "Road Centerlines", "color": "#94a3b8", "opacity": 0.5 }
+          ],
+          "clue": "Starlet Live: A huge diagonal runway strip paired with large rectangular hangar buildings along a major north-south highway.",
+          "hints": [
+            "Inland Empire: Just southeast of the City of Riverside along I-215.",
+            "Search Zone: Between Moreno Valley and Perris — look for the long NW-SE military airfield."
+          ],
+          "fact": "Infrastructure layers (`airport_runways` + `centerlines`) come straight from Riverside County's open GIS catalog via Starlet.",
+          "starletCode": "curl https://starmap.cs.ucr.edu/riverside/t/airport_runways/13/1427/3275.mvt"
+        },
+        {
+          "id": "riv-palmsprings",
+          "name": "Palm Springs & San Jacinto Edge",
+          "country": "Coachella Valley, CA",
+          "center": [-116.5453, 33.8303],
+          "zoom": 13.1,
+          "minZoom": 10.8,
+          "pitch": 25,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "building_footprints", "label": "Building Footprints", "color": "#2563eb", "opacity": 0.85 },
+            { "dataset": "airport_runways", "label": "Airport Runways", "color": "#475569", "opacity": 0.95 },
+            { "dataset": "faults", "label": "Seismic Faults", "color": "#e11d48", "opacity": 0.9 }
+          ],
+          "clue": "Starlet Live: Neat desert grid blocks tucked against a sharp western mountain wall, crossed by a red seismic fault and angled runways.",
+          "hints": [
+            "Coachella Valley: Western end of the desert valley just south of I-10.",
+            "Search Zone: Palm Springs — look where Mount San Jacinto rises steeply west of the airport."
+          ],
+          "fact": "Overlaying `faults` with `building_footprints` lets geologists and planners inspect seismic proximity in real time.",
+          "starletCode": "starlet.overlay(['building_footprints', 'faults', 'airport_runways'])"
+        },
+        {
+          "id": "riv-desert-solar",
+          "name": "Desert Center Solar Corridor",
+          "country": "Eastern Riverside County, CA",
+          "center": [-115.32, 33.72],
+          "zoom": 11.8,
+          "minZoom": 9.8,
+          "pitch": 15,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "solar_projects", "label": "Solar Projects", "color": "#eab308", "opacity": 0.78 },
+            { "dataset": "centerlines", "label": "Road Centerlines", "color": "#64748b", "opacity": 0.65 },
+            { "dataset": "water_bodies", "label": "Water Bodies", "color": "#0284c7", "opacity": 0.75 }
+          ],
+          "clue": "Starlet Live: Giant golden-yellow utility solar polygons stretching across empty desert along a single east-west interstate.",
+          "hints": [
+            "Eastern Desert: Halfway between Indio and Blythe along the I-10 corridor.",
+            "Search Zone: Desert Center / Chuckwalla Valley — look east of Joshua Tree National Park."
+          ],
+          "fact": "Riverside County hosts some of the largest utility solar installations in the US—cleanly visible in `solar_projects`.",
+          "starletCode": "curl https://starmap.cs.ucr.edu/riverside/t/api/datasets/solar_projects/stats"
+        },
+        {
+          "id": "riv-elsinore",
+          "name": "Lake Elsinore Basin",
+          "country": "Western Riverside County, CA",
+          "center": [-117.345, 33.668],
+          "zoom": 12.8,
+          "minZoom": 10.6,
+          "pitch": 20,
+          "bearing": 0,
+          "starletLayers": [
+            { "dataset": "water_bodies", "label": "Water Bodies", "color": "#0ea5e9", "opacity": 0.85 },
+            { "dataset": "fire_hazard_zones", "label": "Fire Hazard Zones", "color": "#fb7185", "opacity": 0.28 },
+            { "dataset": "building_footprints", "label": "Building Footprints", "color": "#334155", "opacity": 0.85 }
+          ],
+          "clue": "Starlet Live: A large natural blue lake ringed by shoreline buildings and pink wildfire hazard zones.",
+          "hints": [
+            "Southwestern Riverside County: Along I-15 at the foot of the Ortega Highway / Santa Ana Mountains.",
+            "Search Zone: Lake Elsinore — largest natural freshwater lake in Southern California."
+          ],
+          "fact": "Combining `water_bodies` and `fire_hazard_zones` shows how open spatial portals help communities visualize local risk.",
+          "starletCode": "starlet.overlay(['water_bodies', 'fire_hazard_zones', 'building_footprints'])"
+        }
+      ]
+    }
+  ]
+}

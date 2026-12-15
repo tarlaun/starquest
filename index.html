@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>StarQuest — GeoGuessr for Open Spatial Data | StarMap</title>
+  <meta name="description" content="Guess cities, landmarks, wildfire zones, and solar fields from pure vector-tile geometry with zero text labels. Powered by StarMap, Starlet, and Catalyst." />
+  <meta property="og:title" content="StarQuest — GeoGuessr for Open Spatial Data" />
+  <meta property="og:description" content="Can you recognize cities and landmarks from colorful building heights, parks, coastlines, and vector tiles alone? Play today's 5-round StarMap challenge." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://starmap.cs.ucr.edu/starquest/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Full-bleed Blind Vector-Tile Viewport -->
+    <div id="blindMap" class="blind-map" aria-label="Label-free spatial puzzle map"></div>
+
+    <!-- Top Navigation & Score Bar -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <a href="../" class="home-pill" title="Back to StarMap Home">&#8592; StarMap</a>
+        <div class="brand-title">
+          <img src="favicon.svg" alt="" class="brand-icon" />
+          <div>
+            <span class="brand-name">StarQuest</span>
+            <span class="brand-sub">Spatial Mystery Game</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pack-switcher" id="packSwitcher" aria-label="Challenge packs"></nav>
+
+      <div class="hud-stats">
+        <div class="stat-chip">
+          <span class="stat-label">ROUND</span>
+          <span class="stat-value" id="hudRound">1 / 5</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value accent" id="hudScore">0</span>
+        </div>
+        <button type="button" class="icon-btn" id="aboutBtn" title="About StarMap, Starlet &amp; Catalyst">?</button>
+      </div>
+    </header>
+
+    <!-- Top-Left: Game Mission & Hints Card -->
+    <aside class="clue-card" id="clueCard">
+      <div class="clue-header">
+        <div class="mission-title-wrap">
+          <span class="clue-badge" id="packModeLabel">🧭 ROUND 1 MISSION</span>
+          <div class="round-pips" id="roundPips" aria-label="Round progress"></div>
+        </div>
+        <div class="clue-header-right">
+          <span class="max-pts-pill" id="maxPtsPill">5,000 pts max</span>
+          <button type="button" class="clue-toggle" id="clueToggleBtn" aria-expanded="true" title="Collapse mission card">&#8722;</button>
+        </div>
+      </div>
+      <div class="clue-body" id="clueBody">
+        <p class="clue-primary" id="cluePrimary">Loading spatial mystery...</p>
+        <div class="hints-list" id="hintsList"></div>
+        <div class="clue-actions">
+          <button type="button" class="hint-btn" id="hintBtn">
+            Reveal Hint 1: Geographic Clue <span class="hint-cost">(-300 max pts)</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom-Left: Informative Color Legend + Map Controls -->
+    <div class="bottom-left-stack">
+      <div class="legend-card" id="legendCard" aria-label="Map color legend"></div>
+      <div class="map-controls">
+        <button type="button" class="ctrl-btn" id="toggle3DBtn" title="Toggle 3D building extrusions (3)">3D</button>
+        <button type="button" class="ctrl-btn" id="toggleThemeBtn" title="Switch Light / Dark mode (T)">Dark Mode</button>
+        <button type="button" class="ctrl-btn" id="recenterBtn" title="Recenter puzzle view (R)">Recenter</button>
+      </div>
+    </div>
+
+    <!-- Bottom-Right: Expandable Guess Minimap -->
+    <section class="guess-dock" id="guessDock" aria-label="Guess placement map">
+      <div class="guess-dock-header">
+        <span class="guess-prompt" id="guessPrompt">Click the map to place your pin</span>
+        <button type="button" class="expand-btn" id="expandMapBtn" title="Expand / collapse guess map">&#x2922;</button>
+      </div>
+      <div class="guess-map-wrap" id="guessMapContainer">
+        <div id="guessMap" class="guess-map"></div>
+      </div>
+      <div class="guess-dock-footer">
+        <button type="button" class="guess-submit-btn" id="submitGuessBtn" disabled>
+          Place a pin to guess
+        </button>
+      </div>
+    </section>
+
+    <!-- Round Reveal Modal / Drawer -->
+    <section class="reveal-overlay hidden" id="revealOverlay" role="dialog" aria-modal="true" aria-live="polite">
+      <div class="reveal-card">
+        <div class="reveal-top">
+          <div>
+            <span class="reveal-kicker" id="revealRoundLabel">ROUND 1 RESULT</span>
+            <h2 class="reveal-title" id="revealLocationName">—</h2>
+            <p class="reveal-subtitle" id="revealCountry">—</p>
+          </div>
+          <div class="reveal-score-box">
+            <span class="reveal-emoji" id="revealEmoji">🟩</span>
+            <div>
+              <div class="reveal-pts" id="revealPoints">+0</div>
+              <div class="reveal-dist" id="revealDistance">0 km away</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-map-wrap" id="revealMapContainer">
+          <div id="revealMap" class="reveal-map"></div>
+        </div>
+
+        <div class="reveal-insight">
+          <div class="insight-label">StarMap Research Insight</div>
+          <p class="insight-text" id="revealFact"></p>
+          <div class="code-box">
+            <code id="revealCode"></code>
+            <button type="button" class="copy-mini-btn" id="copyCodeBtn">Copy</button>
+          </div>
+        </div>
+
+        <div class="reveal-actions">
+          <a id="exploreDemoLink" href="../demo/" target="_blank" rel="noopener" class="secondary-btn">
+            Explore in StarMap Demo &#8599;
+          </a>
+          <button type="button" class="primary-btn" id="nextRoundBtn">
+            Next Round &#8594;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Summary Modal -->
+    <section class="summary-overlay hidden" id="summaryOverlay" role="dialog" aria-modal="true" aria-live="polite">
+      <div class="summary-card">
+        <div class="summary-header">
+          <span class="summary-kicker" id="summaryPackName">DAILY PLANET COMPLETE</span>
+          <h2 class="summary-score"><span id="summaryTotalScore">0</span> <span class="summary-max">/ 25,000</span></h2>
+          <p class="summary-rank" id="summaryRank">Spatial Explorer</p>
+        </div>
+
+        <div class="summary-grid" id="summaryEmojiRow"></div>
+        <div class="summary-rounds" id="summaryRoundsList"></div>
+
+        <div class="summary-share-preview">
+          <pre id="shareTextPreview"></pre>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="primary-btn" id="copyShareBtn">Copy LinkedIn / Share Card</button>
+          <button type="button" class="secondary-btn" id="playAgainBtn">Play Again</button>
+        </div>
+
+        <div class="summary-footer-links">
+          <span>Built with <a href="../demo/" target="_blank" rel="noopener">StarMap</a> · <a href="https://github.com/ucr-bdlab/starlet" target="_blank" rel="noopener">Starlet</a> · <a href="../catalyst/" target="_blank" rel="noopener">Catalyst</a></span>
+          <span id="dailyBestBadge" class="best-badge"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Open-Source Modal -->
+    <section class="about-overlay hidden" id="aboutOverlay" role="dialog" aria-modal="true">
+      <div class="about-card">
+        <button type="button" class="close-modal-btn" id="closeAboutBtn">&times;</button>
+        <h2>About StarQuest</h2>
+        <p>
+          <strong>StarQuest</strong> turns massive geospatial vector-tile repositories into a label-free spatial deduction game. Every round removes street names and city labels so you read urban form, building heights, transit corridors, parks, and coastlines.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <h3>StarMap</h3>
+            <p>Interactive web platform for exploring multi-million-feature vector-tile pyramids in the browser.</p>
+          </div>
+          <div class="pillar">
+            <h3>Starlet</h3>
+            <p>Lightweight Python spatial partitioning &amp; MVT server powering the live LA (3.88M buildings) and Riverside County packs.</p>
+          </div>
+          <div class="pillar">
+            <h3>Catalyst</h3>
+            <p>Catalogue-driven schema &amp; spatial discovery—powering progressive geographic hints and interactive search zones.</p>
+          </div>
+        </div>
+        <p class="about-shortcuts">
+          <strong>Shortcuts:</strong> <code>Space</code> Submit guess · <code>R</code> Recenter · <code>3</code> Toggle 3D · <code>T</code> Light/Dark · <code>H</code> Reveal hint
+        </p>
+        <div class="about-links">
+          <a href="../demo/" target="_blank" rel="noopener" class="secondary-btn">Open StarMap Demo &#8599;</a>
+          <a href="../catalyst/" target="_blank" rel="noopener" class="secondary-btn">Try Catalyst AI &#8599;</a>
+          <a href="https://github.com/ucr-bdlab/starlet" target="_blank" rel="noopener" class="secondary-btn">Starlet on GitHub &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
