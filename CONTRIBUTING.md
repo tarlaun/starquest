@@ -4,7 +4,7 @@ Contributions are welcome—especially new **challenge rounds**, **regional Star
 
 ## Adding a New Round
 
-All rounds live in [`challenges.json`](challenges.json). Pick the pack (`daily`, `la-starlet`, or `riverside-starlet`) or add a new pack object, and append a round entry:
+All rounds live in [`challenges.json`](challenges.json). Pick the pack (`global` or `la-starlet`) or add a new pack object, and append a round entry:
 
 ```json
 {

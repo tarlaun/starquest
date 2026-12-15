@@ -156,14 +156,11 @@ function buildSearchCircleGeoJSON(targetCenter, radiusKm, seedId) {
 }
 
 // ── Endpoint Helpers ─────────────────────────────────────────────────────────
-function resolveStarletBase(mode) {
+function resolveStarletBase() {
   const isStarMapHost =
     location.hostname === 'starmap.cs.ucr.edu' ||
     location.hostname === 'www.starmap.cs.ucr.edu';
-  const ep =
-    mode === 'starlet-riverside'
-      ? state.config.starletEndpoints.riverside
-      : state.config.starletEndpoints.la;
+  const ep = state.config.starletEndpoints.la;
   return isStarMapHost ? `${location.origin}${ep.localPrefix}` : ep.remoteFallback;
 }
 
