@@ -1,0 +1,47 @@
+name: Issue to PR (Approved Submission)
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  create-pr:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Parse submission and update challenges.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 scripts/apply_issue_submission.py
+          python3 scripts/validate_challenges.py
+
+      - name: Create Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          BRANCH="community/issue-${ISSUE_NUM}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add challenges.json
+          git commit -m "Add community location from #${ISSUE_NUM}"
+          git push origin "$BRANCH" --force
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "${ISSUE_TITLE}" \
+            --body "Automated PR from #${ISSUE_NUM} after \`approved\` label.\n\nCloses #${ISSUE_NUM}"

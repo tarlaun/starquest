@@ -8,6 +8,7 @@ Contributions are very welcome—especially new **global locations**, **regional
 2. Search for a city or pan, zoom, and tilt the label-free 3D map to frame your spot.
 3. Add a **Main Clue**, **Hint 1** (geographic region), **Hint 2** (search zone clue), **Fun Fact**, and your optional **`@handle`** for creator credit on the reveal card.
 4. Click **`🐙 Submit to Official Game (GitHub)`** to copy the validated JSON and open a pre-filled submission on `https://github.com/tarlaun/starquest`.
+5. Maintainers can turn any submission issue into a ready-to-merge Pull Request simply by adding the **`approved`** label (handled automatically by `.github/workflows/issue-to-pr.yml`).
 
 You can also click **`🔗 Copy Playable Link`** to share your custom 1–5 round pack immediately (`#pack=...`) without waiting for a merge!
 

@@ -25,17 +25,26 @@ SESSION_TTL_SECS = 24 * 3600
 app = Flask(__name__)
 
 
-def load_challenges():
-    data = json.loads(CHALLENGES_PATH.read_text(encoding="utf-8"))
-    pack_map = {}
-    round_map = {}
-    for pack in data.get("packs", []):
-        pack_map[pack["id"]] = pack
-        round_map[pack["id"]] = {r["id"]: r for r in pack.get("rounds", [])}
-    return data, pack_map, round_map
+_CACHE = {"mtime": None, "data": None, "pack_map": None, "round_map": None}
 
 
-DATA, PACK_MAP, ROUND_MAP = load_challenges()
+def get_challenges():
+    mtime = CHALLENGES_PATH.stat().st_mtime_ns
+    if _CACHE["mtime"] != mtime:
+        data = json.loads(CHALLENGES_PATH.read_text(encoding="utf-8"))
+        pack_map = {}
+        round_map = {}
+        for pack in data.get("packs", []):
+            pack_map[pack["id"]] = pack
+            round_map[pack["id"]] = {r["id"]: r for r in pack.get("rounds", [])}
+        _CACHE["mtime"] = mtime
+        _CACHE["data"] = data
+        _CACHE["pack_map"] = pack_map
+        _CACHE["round_map"] = round_map
+    return _CACHE["data"], _CACHE["pack_map"], _CACHE["round_map"]
+
+
+get_challenges()
 
 
 def get_db():
@@ -104,11 +113,13 @@ def compute_score(distance_km, half_distance_km, hints_used):
 @app.get("/health")
 @app.get("/api/health")
 def health():
-    return jsonify({"ok": True, "packs": len(PACK_MAP)})
+    _, pack_map, _ = get_challenges()
+    return jsonify({"ok": True, "packs": len(pack_map)})
 
 
 @app.get("/api/packs")
 def list_packs():
+    data, _, _ = get_challenges()
     public_packs = [
         {
             "id": p["id"],
@@ -121,20 +132,21 @@ def list_packs():
             "searchRadiusKm": p.get("searchRadiusKm", 220),
             "guessMap": p.get("guessMap", {"center": [12, 22], "zoom": 1.35, "minZoom": 1}),
         }
-        for p in DATA.get("packs", [])
+        for p in data.get("packs", [])
     ]
     return jsonify({
-        "version": DATA.get("version"),
-        "starletEndpoints": DATA.get("starletEndpoints", {}),
+        "version": data.get("version"),
+        "starletEndpoints": data.get("starletEndpoints", {}),
         "packs": public_packs,
     })
 
 
 @app.post("/api/session")
 def start_session():
+    _, pack_map, _ = get_challenges()
     body = request.get_json(silent=True) or {}
     pack_id = body.get("packId", "global")
-    pack = PACK_MAP.get(pack_id)
+    pack = pack_map.get(pack_id)
     if not pack:
         return jsonify({"error": "Unknown pack"}), 404
 
@@ -195,8 +207,9 @@ def get_hint():
         if submitted:
             return jsonify({"error": "Round already submitted"}), 409
 
-        r = ROUND_MAP.get(pack_id, {}).get(round_id)
-        pack = PACK_MAP.get(pack_id)
+        _, pack_map, round_map = get_challenges()
+        r = round_map.get(pack_id, {}).get(round_id)
+        pack = pack_map.get(pack_id)
         if not r or not pack:
             return jsonify({"error": "Round not found"}), 404
 
@@ -252,8 +265,9 @@ def submit_guess():
         if submitted:
             return jsonify({"error": "Round already submitted"}), 409
 
-        r = ROUND_MAP.get(pack_id, {}).get(round_id)
-        pack = PACK_MAP.get(pack_id)
+        _, pack_map, round_map = get_challenges()
+        r = round_map.get(pack_id, {}).get(round_id)
+        pack = pack_map.get(pack_id)
         if not r or not pack:
             return jsonify({"error": "Round not found"}), 404
 
