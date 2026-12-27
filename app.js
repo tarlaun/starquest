@@ -14,6 +14,7 @@ const state = {
   hintsRevealed: 0,
   guessLngLat: null,
   guessMarker: null,
+  roundSubmitted: false,
   results: [],
   is3D: true,
   theme: 'light', // 'light' | 'dark'
@@ -625,6 +626,7 @@ function startPack(packId, forceRandom = false) {
   state.rounds = pickRounds(pack, forceRandom);
   state.roundIndex = 0;
   state.totalScore = 0;
+  state.roundSubmitted = false;
   state.results = [];
 
   el('revealOverlay').classList.add('hidden');
@@ -638,6 +640,7 @@ function loadRound() {
   const pack = state.currentPack;
   state.hintsRevealed = 0;
   state.guessLngLat = null;
+  state.roundSubmitted = false;
   if (state.guessMarker) {
     state.guessMarker.remove();
     state.guessMarker = null;
@@ -717,10 +720,15 @@ function revealHint() {
 }
 
 function submitGuess() {
-  if (!state.guessLngLat) return;
+  if (!state.guessLngLat || state.roundSubmitted || state.results.length > state.roundIndex) return;
+  state.roundSubmitted = true;
+  const guessCoords = [state.guessLngLat.lng, state.guessLngLat.lat];
+  state.guessLngLat = null;
+  const submitBtn = el('submitGuessBtn');
+  submitBtn.disabled = true;
+
   const round = state.rounds[state.roundIndex];
   const pack = state.currentPack;
-  const guessCoords = [state.guessLngLat.lng, state.guessLngLat.lat];
   const distKm = haversineKm(guessCoords, round.center);
   const pts = computeScore(distKm, pack.scoreHalfDistanceKm, state.hintsRevealed);
   const emoji = scoreEmoji(pts);
@@ -836,6 +844,8 @@ function buildShareText() {
 }
 
 function showSummary() {
+  state.guessLngLat = null;
+  el('submitGuessBtn').disabled = true;
   const pack = state.currentPack;
   el('summaryPackName').textContent = `${pack.name.toUpperCase()} COMPLETE`;
   el('summaryTotalScore').textContent = state.totalScore.toLocaleString();
@@ -877,6 +887,7 @@ function initGuessMap() {
   });
 
   state.guessMap.on('click', (e) => {
+    if (state.roundSubmitted) return;
     state.guessLngLat = e.lngLat;
     if (state.guessMarker) {
       state.guessMarker.setLngLat(e.lngLat);
@@ -1008,14 +1019,24 @@ async function bootstrap() {
 
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const revealOpen = !el('revealOverlay').classList.contains('hidden');
+      const summaryOpen = !el('summaryOverlay').classList.contains('hidden');
+      const aboutOpen = !el('aboutOverlay').classList.contains('hidden');
+
       if (e.code === 'Space') {
-        if (!el('revealOverlay').classList.contains('hidden')) {
+        if (e.repeat) return;
+        if (summaryOpen || aboutOpen) return;
+        if (revealOpen) {
           e.preventDefault();
           advanceRound();
-        } else if (state.guessLngLat) {
+        } else if (state.guessLngLat && !state.roundSubmitted) {
           e.preventDefault();
           submitGuess();
         }
+      } else if (e.key === 'Escape') {
+        el('aboutOverlay').classList.add('hidden');
+      } else if (revealOpen || summaryOpen || aboutOpen) {
+        return;
       } else if (e.key === 'r' || e.key === 'R') {
         recenterBlindMap();
       } else if (e.key === '3') {
@@ -1024,8 +1045,6 @@ async function bootstrap() {
         toggleTheme();
       } else if (e.key === 'h' || e.key === 'H') {
         revealHint();
-      } else if (e.key === 'Escape') {
-        el('aboutOverlay').classList.add('hidden');
       }
     });
   } catch (err) {
