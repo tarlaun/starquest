@@ -12,7 +12,7 @@ import {
   buildBlindStyle,
   renderLegend,
   decodeCustomPack,
-} from './map-style.js';
+} from './map-style.js?v=20261227';
 
 const MAX_SCORE_PER_ROUND = 5000;
 const HINT_COSTS = [300, 400];
@@ -20,6 +20,8 @@ const HINT_COSTS = [300, 400];
 const state = {
   config: null,
   baseStyle: null,
+  serverMode: false,
+  sessionId: null,
   customPack: null,
   currentPack: null,
   rounds: [],
@@ -112,7 +114,6 @@ function updateMaxPtsPill() {
   el('maxPtsPill').textContent = `${maxPts.toLocaleString()} pts max`;
 }
 
-// ── UI Helpers ───────────────────────────────────────────────────────────────
 let toastTimer = null;
 function showToast(msg) {
   const t = el('toast');
@@ -129,11 +130,9 @@ function clearSearchZoneOnGuessMap() {
   if (state.guessMap.getSource('hint-zone')) state.guessMap.removeSource('hint-zone');
 }
 
-function showSearchZoneOnGuessMap(round, pack) {
-  if (!state.guessMap) return;
+function drawSearchZoneGeoJSON(geojson) {
+  if (!state.guessMap || !geojson) return;
   clearSearchZoneOnGuessMap();
-  const radiusKm = pack.searchRadiusKm || 200;
-  const { geojson } = buildSearchCircleGeoJSON(round.center, radiusKm, round.id);
 
   const addZone = () => {
     state.guessMap.addSource('hint-zone', { type: 'geojson', data: geojson });
@@ -141,20 +140,13 @@ function showSearchZoneOnGuessMap(round, pack) {
       id: 'hint-zone-fill',
       type: 'fill',
       source: 'hint-zone',
-      paint: {
-        'fill-color': '#f59e0b',
-        'fill-opacity': 0.18,
-      },
+      paint: { 'fill-color': '#f59e0b', 'fill-opacity': 0.18 },
     });
     state.guessMap.addLayer({
       id: 'hint-zone-outline',
       type: 'line',
       source: 'hint-zone',
-      paint: {
-        'line-color': '#d97706',
-        'line-width': 2.2,
-        'line-dasharray': [3, 2],
-      },
+      paint: { 'line-color': '#d97706', 'line-width': 2.2, 'line-dasharray': [3, 2] },
     });
 
     const ring = geojson.geometry.coordinates[0];
@@ -163,16 +155,18 @@ function showSearchZoneOnGuessMap(round, pack) {
     state.guessMap.fitBounds(bounds, { padding: 28, duration: 600 });
   };
 
-  if (state.guessMap.isStyleLoaded()) {
-    addZone();
-  } else {
-    state.guessMap.once('load', addZone);
-  }
+  if (state.guessMap.isStyleLoaded()) addZone();
+  else state.guessMap.once('load', addZone);
+}
+
+function getHintCount(round) {
+  if (typeof round.hintCount === 'number') return round.hintCount;
+  return round.hints ? round.hints.length : 0;
 }
 
 function updateHintButtonLabel(round) {
   const btn = el('hintBtn');
-  const totalHints = round.hints ? round.hints.length : 0;
+  const totalHints = getHintCount(round);
   if (state.hintsRevealed >= totalHints) {
     btn.disabled = true;
     btn.textContent = totalHints === 0 ? 'No hints in this round' : 'All hints used for this round';
@@ -211,19 +205,40 @@ function renderPackButtons() {
   });
 }
 
-function startPack(packId, forceRandom = false) {
+async function startPack(packId, forceRandom = false) {
   const pack = getAllPacks().find((p) => p.id === packId) || state.config.packs[0];
   state.currentPack = pack;
-  state.rounds = pickRounds(pack, forceRandom);
+  state.sessionId = null;
   state.roundIndex = 0;
   state.totalScore = 0;
   state.roundSubmitted = false;
   state.results = [];
 
+  if (state.serverMode && !pack.isCustom) {
+    const res = await fetch('api/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ packId: pack.id }),
+    });
+    if (!res.ok) {
+      showToast('Failed to start game session. Please refresh.');
+      return;
+    }
+    const data = await res.json();
+    state.sessionId = data.sessionId;
+    state.rounds = data.rounds;
+  } else {
+    state.rounds = pickRounds(pack, forceRandom);
+  }
+
   el('revealOverlay').classList.add('hidden');
   el('summaryOverlay').classList.add('hidden');
   renderPackButtons();
   loadRound();
+}
+
+function roundStartCenter(round) {
+  return round.spawnCenter || round.center;
 }
 
 function loadRound() {
@@ -269,11 +284,12 @@ function loadRound() {
     starletEndpoints: state.config.starletEndpoints,
   });
 
+  const startCenter = roundStartCenter(round);
   if (!state.blindMap) {
     state.blindMap = new maplibregl.Map({
       container: 'blindMap',
       style: blindStyle,
-      center: round.center,
+      center: startCenter,
       zoom: round.zoom,
       minZoom: round.minZoom,
       maxZoom: 18,
@@ -289,7 +305,7 @@ function loadRound() {
     state.blindMap.setStyle(blindStyle);
     state.blindMap.setMinZoom(round.minZoom);
     state.blindMap.jumpTo({
-      center: round.center,
+      center: startCenter,
       zoom: round.zoom,
       pitch: state.is3D ? round.pitch || 0 : 0,
       bearing: round.bearing || 0,
@@ -297,10 +313,42 @@ function loadRound() {
   }
 }
 
-function revealHint() {
+async function revealHint() {
   const round = state.rounds[state.roundIndex];
-  if (!round.hints || state.hintsRevealed >= round.hints.length) return;
-  const text = round.hints[state.hintsRevealed];
+  if (state.roundSubmitted || state.hintsRevealed >= getHintCount(round)) return;
+
+  let text = '';
+  let searchZone = null;
+
+  if (state.serverMode && !state.currentPack.isCustom) {
+    const btn = el('hintBtn');
+    btn.disabled = true;
+    const res = await fetch('api/hint', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: state.sessionId,
+        roundIndex: state.roundIndex,
+      }),
+    });
+    if (!res.ok) {
+      updateHintButtonLabel(round);
+      return;
+    }
+    const data = await res.json();
+    text = data.text;
+    searchZone = data.searchZone || null;
+  } else {
+    text = round.hints[state.hintsRevealed];
+    if (state.hintsRevealed === 1) {
+      searchZone = buildSearchCircleGeoJSON(
+        round.center,
+        state.currentPack.searchRadiusKm || 200,
+        round.id
+      ).geojson;
+    }
+  }
+
   const div = document.createElement('div');
   div.className = 'hint-item';
   div.textContent = text;
@@ -308,15 +356,15 @@ function revealHint() {
   state.hintsRevealed++;
   updateMaxPtsPill();
 
-  if (state.hintsRevealed === 2) {
-    showSearchZoneOnGuessMap(round, state.currentPack);
+  if (searchZone) {
+    drawSearchZoneGeoJSON(searchZone);
     showToast('Search zone highlighted on your guess map!');
   }
 
   updateHintButtonLabel(round);
 }
 
-function submitGuess() {
+async function submitGuess() {
   if (!state.guessLngLat || state.roundSubmitted || state.results.length > state.roundIndex) return;
   state.roundSubmitted = true;
   const guessCoords = [state.guessLngLat.lng, state.guessLngLat.lat];
@@ -325,24 +373,53 @@ function submitGuess() {
 
   const round = state.rounds[state.roundIndex];
   const pack = state.currentPack;
-  const distKm = haversineKm(guessCoords, round.center);
-  const pts = computeScore(distKm, pack.scoreHalfDistanceKm, state.hintsRevealed);
-  const emoji = scoreEmoji(pts);
+  let revealed;
 
-  state.totalScore += pts;
+  if (state.serverMode && !pack.isCustom) {
+    const res = await fetch('api/guess', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: state.sessionId,
+        roundIndex: state.roundIndex,
+        guessCoords,
+      }),
+    });
+    if (!res.ok) {
+      showToast('Could not submit guess — please start a new round.');
+      return;
+    }
+    revealed = await res.json();
+  } else {
+    const distKm = haversineKm(guessCoords, round.center);
+    const pts = computeScore(distKm, pack.scoreHalfDistanceKm, state.hintsRevealed);
+    revealed = {
+      name: round.name,
+      country: round.country,
+      center: round.center,
+      distKm,
+      pts,
+      fact: round.fact,
+      starletCode: round.starletCode || '',
+      author: round.author || '',
+    };
+  }
+
+  const emoji = scoreEmoji(revealed.pts);
+  state.totalScore += revealed.pts;
   el('hudScore').textContent = state.totalScore.toLocaleString();
 
   state.results.push({
-    round,
+    round: { ...round, ...revealed },
     guessCoords,
-    distKm,
-    pts,
+    distKm: revealed.distKm,
+    pts: revealed.pts,
     emoji,
     hintsUsed: state.hintsRevealed,
   });
 
   renderRoundPips();
-  showReveal(round, guessCoords, distKm, pts, emoji);
+  showReveal(revealed, guessCoords, emoji);
 }
 
 function revealMoodText(pts) {
@@ -352,12 +429,12 @@ function revealMoodText(pts) {
   return 'NICE TRY!';
 }
 
-function showReveal(round, guessCoords, distKm, pts, emoji) {
-  el('revealRoundLabel').textContent = `ROUND ${state.roundIndex + 1} · ${revealMoodText(pts)}`;
-  el('revealLocationName').textContent = round.name;
-  el('revealCountry').textContent = round.country;
+function showReveal(revealed, guessCoords, emoji) {
+  el('revealRoundLabel').textContent = `ROUND ${state.roundIndex + 1} · ${revealMoodText(revealed.pts)}`;
+  el('revealLocationName').textContent = revealed.name;
+  el('revealCountry').textContent = revealed.country;
   const authorEl = el('revealAuthor');
-  const authorName = round.author || state.currentPack.author;
+  const authorName = revealed.author || state.currentPack.author;
   if (authorName) {
     authorEl.textContent = `Contributed by ${authorName}`;
     authorEl.classList.remove('hidden');
@@ -365,10 +442,10 @@ function showReveal(round, guessCoords, distKm, pts, emoji) {
     authorEl.classList.add('hidden');
   }
   el('revealEmoji').textContent = emoji;
-  el('revealPoints').textContent = `+${pts.toLocaleString()}`;
-  el('revealDistance').textContent = `${formatDistance(distKm)} away`;
-  el('revealFact').textContent = round.fact;
-  el('revealCode').textContent = round.starletCode || '';
+  el('revealPoints').textContent = `+${revealed.pts.toLocaleString()}`;
+  el('revealDistance').textContent = `${formatDistance(revealed.distKm)} away`;
+  el('revealFact').textContent = revealed.fact;
+  el('revealCode').textContent = revealed.starletCode || '';
 
   const nextBtn = el('nextRoundBtn');
   nextBtn.textContent =
@@ -383,7 +460,7 @@ function showReveal(round, guessCoords, distKm, pts, emoji) {
   state.revealMap = new maplibregl.Map({
     container: 'revealMap',
     style: GUESS_MAP_STYLE_URL,
-    center: round.center,
+    center: revealed.center,
     zoom: 4,
     attributionControl: false,
   });
@@ -395,7 +472,7 @@ function showReveal(round, guessCoords, distKm, pts, emoji) {
         type: 'Feature',
         geometry: {
           type: 'LineString',
-          coordinates: [guessCoords, round.center],
+          coordinates: [guessCoords, revealed.center],
         },
       },
     });
@@ -413,13 +490,13 @@ function showReveal(round, guessCoords, distKm, pts, emoji) {
     new maplibregl.Marker({ element: createPinElement('#2563eb', 'Your Guess') })
       .setLngLat(guessCoords)
       .addTo(state.revealMap);
-    new maplibregl.Marker({ element: createPinElement('#059669', round.name) })
-      .setLngLat(round.center)
+    new maplibregl.Marker({ element: createPinElement('#059669', revealed.name) })
+      .setLngLat(revealed.center)
       .addTo(state.revealMap);
 
     const bounds = new maplibregl.LngLatBounds();
     bounds.extend(guessCoords);
-    bounds.extend(round.center);
+    bounds.extend(revealed.center);
     state.revealMap.fitBounds(bounds, { padding: 55, maxZoom: 13, duration: 550 });
   });
 }
@@ -559,7 +636,7 @@ function recenterBlindMap() {
   if (!state.blindMap) return;
   const round = state.rounds[state.roundIndex];
   state.blindMap.flyTo({
-    center: round.center,
+    center: roundStartCenter(round),
     zoom: round.zoom,
     pitch: state.is3D ? round.pitch || 0 : 0,
     bearing: round.bearing || 0,
@@ -576,18 +653,32 @@ async function copyText(text, okMsg) {
   }
 }
 
+async function loadConfig() {
+  try {
+    const res = await fetch('api/packs');
+    if (res.ok) {
+      state.serverMode = true;
+      return await res.json();
+    }
+  } catch {
+    // Fall back to static local challenges.json when running without Flask backend
+  }
+  state.serverMode = false;
+  const fallback = await fetch('challenges.json');
+  return await fallback.json();
+}
+
 async function bootstrap() {
   try {
     initRTLPlugin();
 
-    const [cfgRes, styleRes] = await Promise.all([
-      fetch('challenges.json'),
+    const [cfg, styleRes] = await Promise.all([
+      loadConfig(),
       fetch(BLIND_BASE_STYLE_URL),
     ]);
-    state.config = await cfgRes.json();
+    state.config = cfg;
     state.baseStyle = await styleRes.json();
 
-    // Check URL for shared custom multi-round pack (#pack=...)
     const hashParams = new URLSearchParams(window.location.hash.slice(1));
     const encodedPack = hashParams.get('pack');
     if (encodedPack) {
@@ -596,7 +687,7 @@ async function bootstrap() {
 
     el('toggle3DBtn').classList.toggle('active', state.is3D);
 
-    startPack(state.customPack ? state.customPack.id : 'global', true);
+    await startPack(state.customPack ? state.customPack.id : 'global', true);
     initGuessMap();
 
     el('hintBtn').addEventListener('click', revealHint);

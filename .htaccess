@@ -1,3 +1,6 @@
+RewriteEngine On
+RewriteRule ^api/(.*)$ http://127.0.0.1:8770/api/$1 [P,L]
+
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|css|js|json)$">
     Header set Cache-Control "no-cache, must-revalidate"

@@ -8,7 +8,7 @@ import {
   buildBlindStyle,
   renderLegend,
   encodeCustomPack,
-} from './map-style.js';
+} from './map-style.js?v=20261227';
 
 const MAX_ROUNDS = 5;
 
