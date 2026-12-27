@@ -16,7 +16,10 @@
       "scoreHalfDistanceKm": 1600,
       "searchRadiusKm": 220,
       "guessMap": {
-        "center": [12, 22],
+        "center": [
+          12,
+          22
+        ],
         "zoom": 1.35,
         "minZoom": 1
       },
@@ -25,7 +28,10 @@
           "id": "barcelona-eixample",
           "name": "Eixample, Barcelona",
           "country": "Spain",
-          "center": [2.1649, 41.3917],
+          "center": [
+            2.1649,
+            41.3917
+          ],
           "zoom": 14.1,
           "minZoom": 11.4,
           "pitch": 30,
@@ -42,7 +48,10 @@
           "id": "venice-lagoon",
           "name": "Historic Centre, Venice",
           "country": "Italy",
-          "center": [12.3326, 45.4371],
+          "center": [
+            12.3326,
+            45.4371
+          ],
           "zoom": 13.7,
           "minZoom": 11.2,
           "pitch": 20,
@@ -59,7 +68,10 @@
           "id": "manhattan-midtown",
           "name": "Midtown & Central Park, New York",
           "country": "USA",
-          "center": [-73.9735, 40.7644],
+          "center": [
+            -73.9735,
+            40.7644
+          ],
           "zoom": 13.4,
           "minZoom": 11.0,
           "pitch": 40,
@@ -76,7 +88,10 @@
           "id": "paris-cite",
           "name": "Île de la Cité, Paris",
           "country": "France",
-          "center": [2.347, 48.8548],
+          "center": [
+            2.347,
+            48.8548
+          ],
           "zoom": 13.9,
           "minZoom": 11.2,
           "pitch": 25,
@@ -93,7 +108,10 @@
           "id": "dubai-palm",
           "name": "Palm Jumeirah, Dubai",
           "country": "UAE",
-          "center": [55.1385, 25.1124],
+          "center": [
+            55.1385,
+            25.1124
+          ],
           "zoom": 12.8,
           "minZoom": 10.6,
           "pitch": 25,
@@ -110,7 +128,10 @@
           "id": "tokyo-palace",
           "name": "Imperial Palace & Marunouchi, Tokyo",
           "country": "Japan",
-          "center": [139.754, 35.684],
+          "center": [
+            139.754,
+            35.684
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 30,
@@ -127,7 +148,10 @@
           "id": "amsterdam-canals",
           "name": "Grachtengordel, Amsterdam",
           "country": "Netherlands",
-          "center": [4.8952, 52.3695],
+          "center": [
+            4.8952,
+            52.3695
+          ],
           "zoom": 14.0,
           "minZoom": 11.4,
           "pitch": 20,
@@ -144,7 +168,10 @@
           "id": "dc-pentagon",
           "name": "The Pentagon & Potomac, Arlington",
           "country": "USA",
-          "center": [-77.0559, 38.871],
+          "center": [
+            -77.0559,
+            38.871
+          ],
           "zoom": 14.3,
           "minZoom": 11.4,
           "pitch": 30,
@@ -161,7 +188,10 @@
           "id": "sf-goldengate",
           "name": "Golden Gate Strait, San Francisco",
           "country": "USA",
-          "center": [-122.4783, 37.8199],
+          "center": [
+            -122.4783,
+            37.8199
+          ],
           "zoom": 12.9,
           "minZoom": 10.8,
           "pitch": 25,
@@ -178,7 +208,10 @@
           "id": "giza-plateau",
           "name": "Giza Plateau Edge, Greater Cairo",
           "country": "Egypt",
-          "center": [31.1342, 29.9792],
+          "center": [
+            31.1342,
+            29.9792
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 35,
@@ -195,7 +228,10 @@
           "id": "singapore-marina",
           "name": "Marina Bay, Singapore",
           "country": "Singapore",
-          "center": [103.8585, 1.2834],
+          "center": [
+            103.8585,
+            1.2834
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 30,
@@ -212,7 +248,10 @@
           "id": "sydney-harbour",
           "name": "Sydney Harbour & Bennelong Point",
           "country": "Australia",
-          "center": [151.213, -33.8568],
+          "center": [
+            151.213,
+            -33.8568
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 25,
@@ -229,7 +268,10 @@
           "id": "rio-copacabana",
           "name": "Copacabana & Lagoa, Rio de Janeiro",
           "country": "Brazil",
-          "center": [-43.196, -22.9711],
+          "center": [
+            -43.196,
+            -22.9711
+          ],
           "zoom": 13.1,
           "minZoom": 10.8,
           "pitch": 25,
@@ -246,7 +288,10 @@
           "id": "istanbul-horn",
           "name": "Golden Horn & Bosphorus, Istanbul",
           "country": "Turkey",
-          "center": [28.976, 41.0151],
+          "center": [
+            28.976,
+            41.0151
+          ],
           "zoom": 13.4,
           "minZoom": 10.8,
           "pitch": 25,
@@ -263,7 +308,10 @@
           "id": "mexico-chapultepec",
           "name": "Chapultepec & Reforma, Mexico City",
           "country": "Mexico",
-          "center": [-99.1819, 19.4204],
+          "center": [
+            -99.1819,
+            19.4204
+          ],
           "zoom": 13.6,
           "minZoom": 11.0,
           "pitch": 25,
@@ -280,7 +328,10 @@
           "id": "lisbon-tagus",
           "name": "Baixa & Tagus Riverfront, Lisbon",
           "country": "Portugal",
-          "center": [-9.1393, 38.7117],
+          "center": [
+            -9.1393,
+            38.7117
+          ],
           "zoom": 13.6,
           "minZoom": 11.0,
           "pitch": 30,
@@ -297,7 +348,10 @@
           "id": "kyoto-imperial",
           "name": "Imperial Park & Kamo River, Kyoto",
           "country": "Japan",
-          "center": [135.7681, 35.0212],
+          "center": [
+            135.7681,
+            35.0212
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 25,
@@ -314,7 +368,10 @@
           "id": "capetown-bowl",
           "name": "City Bowl & Table Mountain, Cape Town",
           "country": "South Africa",
-          "center": [18.4241, -33.935],
+          "center": [
+            18.4241,
+            -33.935
+          ],
           "zoom": 13.0,
           "minZoom": 10.6,
           "pitch": 35,
@@ -331,7 +388,10 @@
           "id": "hongkong-harbour",
           "name": "Victoria Harbour & Kowloon, Hong Kong",
           "country": "China",
-          "center": [114.172, 22.29],
+          "center": [
+            114.172,
+            22.29
+          ],
           "zoom": 13.4,
           "minZoom": 10.8,
           "pitch": 40,
@@ -348,7 +408,10 @@
           "id": "stockholm-gamlastan",
           "name": "Gamla Stan & Riddarfjärden, Stockholm",
           "country": "Sweden",
-          "center": [18.0707, 59.3251],
+          "center": [
+            18.0707,
+            59.3251
+          ],
           "zoom": 13.5,
           "minZoom": 10.8,
           "pitch": 25,
@@ -365,7 +428,10 @@
           "id": "prague-vltava",
           "name": "Vltava River Bend, Prague",
           "country": "Czechia",
-          "center": [14.4114, 50.0875],
+          "center": [
+            14.4114,
+            50.0875
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 25,
@@ -382,7 +448,10 @@
           "id": "athens-acropolis",
           "name": "Acropolis & Basin, Athens",
           "country": "Greece",
-          "center": [23.7257, 37.9715],
+          "center": [
+            23.7257,
+            37.9715
+          ],
           "zoom": 13.9,
           "minZoom": 11.2,
           "pitch": 30,
@@ -399,7 +468,10 @@
           "id": "rome-tiber",
           "name": "Tiber Bend & Colosseum, Rome",
           "country": "Italy",
-          "center": [12.4829, 41.8947],
+          "center": [
+            12.4829,
+            41.8947
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 25,
@@ -416,7 +488,10 @@
           "id": "vancouver-stanley",
           "name": "Stanley Park & Coal Harbour, Vancouver",
           "country": "Canada",
-          "center": [-123.135, 49.295],
+          "center": [
+            -123.135,
+            49.295
+          ],
           "zoom": 13.2,
           "minZoom": 10.8,
           "pitch": 30,
@@ -433,7 +508,10 @@
           "id": "honolulu-waikiki",
           "name": "Waikiki & Diamond Head, Honolulu",
           "country": "USA",
-          "center": [-157.815, 21.268],
+          "center": [
+            -157.815,
+            21.268
+          ],
           "zoom": 13.3,
           "minZoom": 10.8,
           "pitch": 30,
@@ -450,7 +528,10 @@
           "id": "buenosaires-madero",
           "name": "Puerto Madero & Microcentro, Buenos Aires",
           "country": "Argentina",
-          "center": [-58.368, -34.608],
+          "center": [
+            -58.368,
+            -34.608
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 25,
@@ -467,7 +548,10 @@
           "id": "seoul-namsan",
           "name": "Namsan Peak & Myeongdong, Seoul",
           "country": "South Korea",
-          "center": [126.9882, 37.5512],
+          "center": [
+            126.9882,
+            37.5512
+          ],
           "zoom": 13.4,
           "minZoom": 10.8,
           "pitch": 30,
@@ -484,7 +568,10 @@
           "id": "florence-arno",
           "name": "Arno River & Historic Core, Florence",
           "country": "Italy",
-          "center": [11.2558, 43.7696],
+          "center": [
+            11.2558,
+            43.7696
+          ],
           "zoom": 14.0,
           "minZoom": 11.4,
           "pitch": 25,
@@ -501,7 +588,10 @@
           "id": "santorini-caldera",
           "name": "Caldera Rim, Santorini",
           "country": "Greece",
-          "center": [25.4315, 36.4166],
+          "center": [
+            25.4315,
+            36.4166
+          ],
           "zoom": 12.7,
           "minZoom": 10.5,
           "pitch": 30,
@@ -518,7 +608,10 @@
           "id": "reykjavik-harbour",
           "name": "Old Harbour & Tjörnin, Reykjavik",
           "country": "Iceland",
-          "center": [-21.9426, 64.1466],
+          "center": [
+            -21.9426,
+            64.1466
+          ],
           "zoom": 13.4,
           "minZoom": 10.8,
           "pitch": 20,
@@ -535,7 +628,10 @@
           "id": "london-isle-of-dogs",
           "name": "Canary Wharf & Isle of Dogs, London",
           "country": "United Kingdom",
-          "center": [-0.0195, 51.503],
+          "center": [
+            -0.0195,
+            51.503
+          ],
           "zoom": 13.6,
           "minZoom": 11.0,
           "pitch": 35,
@@ -552,7 +648,10 @@
           "id": "chicago-loop",
           "name": "The Loop & Grant Park, Chicago",
           "country": "USA",
-          "center": [-87.6244, 41.8827],
+          "center": [
+            -87.6244,
+            41.8827
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 40,
@@ -569,7 +668,10 @@
           "id": "tehran-milad",
           "name": "Milad & Northern Foothills, Tehran",
           "country": "Iran",
-          "center": [51.3753, 35.7448],
+          "center": [
+            51.3753,
+            35.7448
+          ],
           "zoom": 13.3,
           "minZoom": 10.8,
           "pitch": 30,
@@ -586,7 +688,10 @@
           "id": "marrakech-medina",
           "name": "Medina & Royal Gardens, Marrakech",
           "country": "Morocco",
-          "center": [-7.9891, 31.6258],
+          "center": [
+            -7.9891,
+            31.6258
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 20,
@@ -603,7 +708,10 @@
           "id": "bangkok-rattanakosin",
           "name": "Grand Palace & Chao Phraya Bend, Bangkok",
           "country": "Thailand",
-          "center": [100.4913, 13.751],
+          "center": [
+            100.4913,
+            13.751
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 25,
@@ -620,7 +728,10 @@
           "id": "vienna-ringstrasse",
           "name": "Ringstraße & Innere Stadt, Vienna",
           "country": "Austria",
-          "center": [16.3738, 48.2082],
+          "center": [
+            16.3738,
+            48.2082
+          ],
           "zoom": 13.9,
           "minZoom": 11.2,
           "pitch": 25,
@@ -637,7 +748,10 @@
           "id": "berlin-tiergarten",
           "name": "Tiergarten & Spree Bend, Berlin",
           "country": "Germany",
-          "center": [13.362, 52.5145],
+          "center": [
+            13.362,
+            52.5145
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 25,
@@ -654,7 +768,10 @@
           "id": "seattle-elliott-bay",
           "name": "Elliott Bay & Seattle Center, Seattle",
           "country": "USA",
-          "center": [-122.3493, 47.6205],
+          "center": [
+            -122.3493,
+            47.6205
+          ],
           "zoom": 13.5,
           "minZoom": 11.0,
           "pitch": 30,
@@ -671,7 +788,10 @@
           "id": "toronto-harbourfront",
           "name": "Downtown & Harbour Islands, Toronto",
           "country": "Canada",
-          "center": [-79.3802, 43.635],
+          "center": [
+            -79.3802,
+            43.635
+          ],
           "zoom": 13.1,
           "minZoom": 10.8,
           "pitch": 35,
@@ -688,7 +808,10 @@
           "id": "auckland-waitemata",
           "name": "Waitematā Harbour & Mount Eden, Auckland",
           "country": "New Zealand",
-          "center": [174.7633, -36.858],
+          "center": [
+            174.7633,
+            -36.858
+          ],
           "zoom": 13.1,
           "minZoom": 10.8,
           "pitch": 25,
@@ -705,7 +828,10 @@
           "id": "cusco-historic",
           "name": "Historic Core & Sacsayhuamán, Cusco",
           "country": "Peru",
-          "center": [-71.9785, -13.5167],
+          "center": [
+            -71.9785,
+            -13.5167
+          ],
           "zoom": 13.9,
           "minZoom": 11.2,
           "pitch": 30,
@@ -722,7 +848,10 @@
           "id": "dubrovnik-oldtown",
           "name": "Walled Old Town, Dubrovnik",
           "country": "Croatia",
-          "center": [18.1088, 42.6412],
+          "center": [
+            18.1088,
+            42.6412
+          ],
           "zoom": 14.2,
           "minZoom": 11.4,
           "pitch": 30,
@@ -739,7 +868,10 @@
           "id": "agra-tajmahal",
           "name": "Taj Mahal & Yamuna Bend, Agra",
           "country": "India",
-          "center": [78.0421, 27.1751],
+          "center": [
+            78.0421,
+            27.1751
+          ],
           "zoom": 14.0,
           "minZoom": 11.2,
           "pitch": 25,
@@ -756,7 +888,10 @@
           "id": "mumbai-colaba",
           "name": "Marine Drive & Nariman Point, Mumbai",
           "country": "India",
-          "center": [72.8235, 18.9322],
+          "center": [
+            72.8235,
+            18.9322
+          ],
           "zoom": 13.4,
           "minZoom": 10.8,
           "pitch": 30,
@@ -773,7 +908,10 @@
           "id": "montsaintmichel-bay",
           "name": "Mont-Saint-Michel Tidal Island",
           "country": "France",
-          "center": [-1.5115, 48.636],
+          "center": [
+            -1.5115,
+            48.636
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 30,
@@ -790,7 +928,10 @@
           "id": "lasvegas-strip",
           "name": "The Strip & Resort Corridor, Las Vegas",
           "country": "USA",
-          "center": [-115.1728, 36.1147],
+          "center": [
+            -115.1728,
+            36.1147
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 35,
@@ -807,7 +948,10 @@
           "id": "copenhagen-christianshavn",
           "name": "Christianshavn & Inner Harbour, Copenhagen",
           "country": "Denmark",
-          "center": [12.589, 55.6738],
+          "center": [
+            12.589,
+            55.6738
+          ],
           "zoom": 13.8,
           "minZoom": 11.2,
           "pitch": 25,
@@ -824,7 +968,10 @@
           "id": "taipei-101",
           "name": "Xinyi District & Basin, Taipei",
           "country": "Taiwan",
-          "center": [121.5645, 25.0339],
+          "center": [
+            121.5645,
+            25.0339
+          ],
           "zoom": 13.5,
           "minZoom": 10.8,
           "pitch": 40,
@@ -841,7 +988,10 @@
           "id": "gibraltar-rock",
           "name": "Rock of Gibraltar & Strait",
           "country": "Gibraltar",
-          "center": [-5.349, 36.1408],
+          "center": [
+            -5.349,
+            36.1408
+          ],
           "zoom": 13.5,
           "minZoom": 11.0,
           "pitch": 35,
@@ -858,7 +1008,10 @@
           "id": "neworleans-frenchquarter",
           "name": "French Quarter & Crescent Bend, New Orleans",
           "country": "USA",
-          "center": [-90.064, 29.9584],
+          "center": [
+            -90.064,
+            29.9584
+          ],
           "zoom": 13.7,
           "minZoom": 11.0,
           "pitch": 25,
@@ -870,6 +1023,27 @@
           ],
           "fact": "That sharp crescent curve of the Mississippi River is literally why New Orleans is nicknamed the Crescent City.",
           "starletCode": "starlet.render(dataset='us_nola', bbox=[-90.09, 29.93, -90.03, 29.98], z=14)"
+        },
+        {
+          "id": "naqsh-e-jahan-square-isfahan",
+          "name": "Naqsh-e Jahan Square, Isfahan",
+          "country": "Iran",
+          "center": [
+            51.7137,
+            32.6427
+          ],
+          "zoom": 15.93,
+          "minZoom": 13.43,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "massive elongated north-south rectangular plaza surrounded by dense historic bazaar courtyards, with lush palace gardens to the west and an oasis river curving just to the south.",
+          "hints": [
+            "Western Asia: Historic central plateau oasis city along the Zayandeh River.",
+            "Central Iran — look inside the historic core north of the iconic multi-arch river bridges."
+          ],
+          "fact": "Built between 1598 and 1629 under Shah Abbas I, Naqsh-e Jahan Square spans over 500 by 160 meters—making it one of the largest historic public squares on Earth.",
+          "author": "@tarlaun",
+          "starletCode": "starlet.render(bbox=[51.68, 32.61, 51.74, 32.67], z=16)"
         }
       ]
     },
@@ -882,7 +1056,10 @@
       "scoreHalfDistanceKm": 12,
       "searchRadiusKm": 8,
       "guessMap": {
-        "center": [-118.24, 34.04],
+        "center": [
+          -118.24,
+          34.04
+        ],
         "zoom": 9.6,
         "minZoom": 8.5
       },
@@ -891,15 +1068,34 @@
           "id": "la-lax",
           "name": "Los Angeles International Airport (LAX)",
           "country": "Los Angeles, CA",
-          "center": [-118.4085, 33.9416],
+          "center": [
+            -118.4085,
+            33.9416
+          ],
           "zoom": 13.6,
           "minZoom": 11.2,
           "pitch": 25,
           "bearing": 0,
           "starletLayers": [
-            { "dataset": "la_parks", "label": "Parks & Open Space", "color": "#52b788", "opacity": 0.65 },
-            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "opacity": 0.9 },
-            { "dataset": "la_metro_stations", "label": "Metro Stations", "color": "#db2777", "opacity": 0.95 }
+            {
+              "dataset": "la_parks",
+              "label": "Parks & Open Space",
+              "color": "#52b788",
+              "opacity": 0.65
+            },
+            {
+              "dataset": "la_buildings",
+              "label": "Buildings (by height)",
+              "color": "#2563eb",
+              "heightColor": true,
+              "opacity": 0.9
+            },
+            {
+              "dataset": "la_metro_stations",
+              "label": "Metro Stations",
+              "color": "#db2777",
+              "opacity": 0.95
+            }
           ],
           "clue": "Starlet Live: A horseshoe of wide terminal buildings framed by parallel east-west runways near the ocean dunes.",
           "hints": [
@@ -913,15 +1109,35 @@
           "id": "la-dtla",
           "name": "Downtown LA & Bunker Hill",
           "country": "Los Angeles, CA",
-          "center": [-118.2518, 34.0522],
+          "center": [
+            -118.2518,
+            34.0522
+          ],
           "zoom": 14.1,
           "minZoom": 11.5,
           "pitch": 45,
           "bearing": -18,
           "starletLayers": [
-            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "extrude": true, "opacity": 0.92 },
-            { "dataset": "la_metro_lines", "label": "Metro Rail Lines", "color": "#7c3aed", "opacity": 0.95 },
-            { "dataset": "la_metro_stations", "label": "Metro Stations", "color": "#db2777", "opacity": 0.95 }
+            {
+              "dataset": "la_buildings",
+              "label": "Buildings (by height)",
+              "color": "#2563eb",
+              "heightColor": true,
+              "extrude": true,
+              "opacity": 0.92
+            },
+            {
+              "dataset": "la_metro_lines",
+              "label": "Metro Rail Lines",
+              "color": "#7c3aed",
+              "opacity": 0.95
+            },
+            {
+              "dataset": "la_metro_stations",
+              "label": "Metro Stations",
+              "color": "#db2777",
+              "opacity": 0.95
+            }
           ],
           "clue": "Starlet Live: Purple Metro rail lines converging into the tallest cluster of violet/blue skyscrapers in the basin.",
           "hints": [
@@ -935,15 +1151,35 @@
           "id": "la-eaton-fire",
           "name": "Altadena (2025 Eaton Fire Zone)",
           "country": "Los Angeles County, CA",
-          "center": [-118.1312, 34.1897],
+          "center": [
+            -118.1312,
+            34.1897
+          ],
           "zoom": 13.1,
           "minZoom": 11.0,
           "pitch": 20,
           "bearing": 0,
           "starletLayers": [
-            { "dataset": "la_fire_history", "label": "Wildfire Perimeters", "color": "#f97316", "opacity": 0.25 },
-            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#64748b", "heightColor": true, "opacity": 0.78 },
-            { "dataset": "la_fire_damage", "label": "2025 Fire Inspections", "color": "#dc2626", "damageColor": true, "opacity": 0.95 }
+            {
+              "dataset": "la_fire_history",
+              "label": "Wildfire Perimeters",
+              "color": "#f97316",
+              "opacity": 0.25
+            },
+            {
+              "dataset": "la_buildings",
+              "label": "Buildings (by height)",
+              "color": "#64748b",
+              "heightColor": true,
+              "opacity": 0.78
+            },
+            {
+              "dataset": "la_fire_damage",
+              "label": "2025 Fire Inspections",
+              "color": "#dc2626",
+              "damageColor": true,
+              "opacity": 0.95
+            }
           ],
           "clue": "Starlet Live: Thousands of red/amber 2025 CAL FIRE inspection points along a straight northern foothill boundary.",
           "hints": [
@@ -957,15 +1193,34 @@
           "id": "la-dodger",
           "name": "Dodger Stadium & Elysian Park",
           "country": "Los Angeles, CA",
-          "center": [-118.24, 34.0739],
+          "center": [
+            -118.24,
+            34.0739
+          ],
           "zoom": 14.0,
           "minZoom": 11.5,
           "pitch": 30,
           "bearing": 15,
           "starletLayers": [
-            { "dataset": "la_parks", "label": "Parks & Open Space", "color": "#52b788", "opacity": 0.65 },
-            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "opacity": 0.9 },
-            { "dataset": "la_bikeways", "label": "Bikeways", "color": "#0d9488", "opacity": 0.85 }
+            {
+              "dataset": "la_parks",
+              "label": "Parks & Open Space",
+              "color": "#52b788",
+              "opacity": 0.65
+            },
+            {
+              "dataset": "la_buildings",
+              "label": "Buildings (by height)",
+              "color": "#2563eb",
+              "heightColor": true,
+              "opacity": 0.9
+            },
+            {
+              "dataset": "la_bikeways",
+              "label": "Bikeways",
+              "color": "#0d9488",
+              "opacity": 0.85
+            }
           ],
           "clue": "Starlet Live: A large curved stadium footprint sitting inside a green hillside park just north of a dense urban core.",
           "hints": [
@@ -979,15 +1234,34 @@
           "id": "la-longbeach",
           "name": "Port of Long Beach & Terminal Island",
           "country": "Los Angeles County, CA",
-          "center": [-118.215, 33.754],
+          "center": [
+            -118.215,
+            33.754
+          ],
           "zoom": 13.0,
           "minZoom": 10.8,
           "pitch": 20,
           "bearing": 0,
           "starletLayers": [
-            { "dataset": "la_buildings", "label": "Buildings (by height)", "color": "#2563eb", "heightColor": true, "opacity": 0.9 },
-            { "dataset": "la_bikeways", "label": "Bikeways", "color": "#0d9488", "opacity": 0.85 },
-            { "dataset": "la_quakes", "label": "Earthquakes M2.5+", "color": "#d97706", "opacity": 0.9 }
+            {
+              "dataset": "la_buildings",
+              "label": "Buildings (by height)",
+              "color": "#2563eb",
+              "heightColor": true,
+              "opacity": 0.9
+            },
+            {
+              "dataset": "la_bikeways",
+              "label": "Bikeways",
+              "color": "#0d9488",
+              "opacity": 0.85
+            },
+            {
+              "dataset": "la_quakes",
+              "label": "Earthquakes M2.5+",
+              "color": "#d97706",
+              "opacity": 0.9
+            }
           ],
           "clue": "Starlet Live: Rectangular cargo piers jutting into blue harbor water with large low-rise industrial warehouse footprints.",
           "hints": [
