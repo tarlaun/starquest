@@ -1,12 +1,26 @@
-const BLIND_BASE_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
-const GUESS_MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-const RTL_PLUGIN_URL = 'https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.js';
+import {
+  BLIND_BASE_STYLE_URL,
+  GUESS_MAP_STYLE_URL,
+  initRTLPlugin,
+  hashString,
+  mulberry32,
+  getTodayUtcKey,
+  haversineKm,
+  formatDistance,
+  buildSearchCircleGeoJSON,
+  createPinElement,
+  buildBlindStyle,
+  renderLegend,
+  decodeCustomPack,
+} from './map-style.js';
+
 const MAX_SCORE_PER_ROUND = 5000;
 const HINT_COSTS = [300, 400];
 
 const state = {
   config: null,
   baseStyle: null,
+  customPack: null,
   currentPack: null,
   rounds: [],
   roundIndex: 0,
@@ -25,63 +39,22 @@ const state = {
 
 const el = (id) => document.getElementById(id);
 
-// ── Deterministic PRNG for Daily Challenge & Search Zone ─────────────────────
-function hashString(str) {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function mulberry32(seed) {
-  let a = seed >>> 0;
-  return function () {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function getTodayUtcKey() {
-  return new Date().toISOString().slice(0, 10);
-}
-
 function pickRounds(pack, forceRandom = false) {
+  if (pack.isCustom) {
+    return [...pack.rounds];
+  }
   const pool = [...pack.rounds];
   const count = Math.min(pack.dailyCount || 5, pool.length);
-  const seedStr = forceRandom || pack.id === 'global'
-    ? `${pack.id}-${Date.now()}-${Math.random()}`
-    : `${pack.id}-${getTodayUtcKey()}`;
+  const seedStr =
+    forceRandom || pack.id === 'global'
+      ? `${pack.id}-${Date.now()}-${Math.random()}`
+      : `${pack.id}-${getTodayUtcKey()}`;
   const rng = mulberry32(hashString(seedStr));
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   return pool.slice(0, count);
-}
-
-// ── Geo Math & Scoring ───────────────────────────────────────────────────────
-function haversineKm(a, b) {
-  const toRad = (d) => (d * Math.PI) / 180;
-  const R = 6371;
-  const dLat = toRad(b[1] - a[1]);
-  const dLon = toRad(b[0] - a[0]);
-  const lat1 = toRad(a[1]);
-  const lat2 = toRad(b[1]);
-  const h =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-
-function formatDistance(km) {
-  if (km < 1) return `${Math.round(km * 1000)} m`;
-  if (km < 100) return `${km.toFixed(1)} km`;
-  return `${Math.round(km).toLocaleString()} km`;
 }
 
 function totalHintPenalty(hintsUsed) {
@@ -109,392 +82,13 @@ function scoreEmoji(pts) {
   return '🟥';
 }
 
-function rankForScore(total) {
-  if (total >= 23000) return 'Spatial Oracle · Grandmaster Geometer';
-  if (total >= 19500) return 'Vector Virtuoso · Precision Cartographer';
-  if (total >= 15000) return 'Tile Navigator · Sharp Eye';
-  if (total >= 10000) return 'Field Explorer · Getting Closer';
+function rankForScore(total, maxTotal) {
+  const ratio = maxTotal > 0 ? total / maxTotal : 0;
+  if (ratio >= 0.92) return 'Spatial Oracle · Grandmaster Geometer';
+  if (ratio >= 0.78) return 'Vector Virtuoso · Precision Cartographer';
+  if (ratio >= 0.6) return 'Tile Navigator · Sharp Eye';
+  if (ratio >= 0.4) return 'Field Explorer · Getting Closer';
   return 'Cartographic Rookie · Keep Zooming';
-}
-
-function destinationPoint(lngLat, bearingRad, distKm) {
-  const R = 6371;
-  const d = distKm / R;
-  const lat1 = (lngLat[1] * Math.PI) / 180;
-  const lon1 = (lngLat[0] * Math.PI) / 180;
-  const lat2 = Math.asin(
-    Math.sin(lat1) * Math.cos(d) +
-      Math.cos(lat1) * Math.sin(d) * Math.cos(bearingRad)
-  );
-  const lon2 =
-    lon1 +
-    Math.atan2(
-      Math.sin(bearingRad) * Math.sin(d) * Math.cos(lat1),
-      Math.cos(d) - Math.sin(lat1) * Math.sin(lat2)
-    );
-  return [(lon2 * 180) / Math.PI, (lat2 * 180) / Math.PI];
-}
-
-function buildSearchCircleGeoJSON(targetCenter, radiusKm, seedId) {
-  const rng = mulberry32(hashString(`${seedId}-${getTodayUtcKey()}`));
-  const offsetAngle = rng() * Math.PI * 2;
-  const offsetDist = radiusKm * (0.22 + rng() * 0.35);
-  const center = destinationPoint(targetCenter, offsetAngle, offsetDist);
-
-  const coords = [];
-  const steps = 64;
-  for (let i = 0; i <= steps; i++) {
-    const angle = (i / steps) * Math.PI * 2;
-    coords.push(destinationPoint(center, angle, radiusKm));
-  }
-  return {
-    center,
-    geojson: {
-      type: 'Feature',
-      geometry: { type: 'Polygon', coordinates: [coords] },
-    },
-  };
-}
-
-// ── Endpoint Helpers ─────────────────────────────────────────────────────────
-function resolveStarletBase() {
-  const isStarMapHost =
-    location.hostname === 'starmap.cs.ucr.edu' ||
-    location.hostname === 'www.starmap.cs.ucr.edu';
-  const ep = state.config.starletEndpoints.la;
-  return isStarMapHost ? `${location.origin}${ep.localPrefix}` : ep.remoteFallback;
-}
-
-// ── Rich Characteristic Cartography + Terrain Hillshade (Zero Labels!) ───────
-function getPalette() {
-  if (state.theme === 'dark') {
-    return {
-      bg: '#0b1120',
-      water: '#0e4166',
-      waterLine: '#2171a8',
-      park: '#154d3b',
-      wood: '#103b2e',
-      grass: '#184b36',
-      sand: '#4b4027',
-      wetland: '#133d42',
-      ice: '#334e68',
-      pitch: '#166534',
-      residential: '#131d31',
-      civic: '#232946',
-      aeroway: '#334155',
-      road: '#26354d',
-      roadMajor: '#f59e0b',
-      rail: '#a78bfa',
-      buildingEdge: '#0f172a',
-      hillshadeShadow: '#020617',
-      hillshadeHighlight: '#334155',
-      buildingRamp: [
-        'interpolate',
-        ['linear'],
-        ['coalesce', ['get', 'render_height'], 6],
-        0, '#64748b',
-        12, '#38bdf8',
-        30, '#818cf8',
-        80, '#c084fc',
-      ],
-    };
-  }
-  return {
-    bg: '#f7f5ef',
-    water: '#6ec1e4',
-    waterLine: '#3a9ad9',
-    park: '#a3dfb8',
-    wood: '#88cf9e',
-    grass: '#c7ecc6',
-    sand: '#f5df9d',
-    wetland: '#9ad3cb',
-    ice: '#e8f4f8',
-    pitch: '#6ee7b7',
-    residential: '#efeae0',
-    civic: '#fde68a',
-    aeroway: '#cbd5e1',
-    road: '#ffffff',
-    roadMajor: '#f59e0b',
-    rail: '#7c3aed',
-    buildingEdge: '#94a3b8',
-    hillshadeShadow: '#475569',
-    hillshadeHighlight: '#ffffff',
-    buildingRamp: [
-      'interpolate',
-      ['linear'],
-      ['coalesce', ['get', 'render_height'], 6],
-      0, '#e6ccb2',
-      12, '#f28482',
-      30, '#3a86ff',
-      80, '#6d28d9',
-    ],
-  };
-}
-
-function getStarletHeightRamp() {
-  return [
-    'interpolate',
-    ['linear'],
-    ['coalesce', ['to-number', ['get', 'height']], 5],
-    0, '#ddb892',
-    8, '#f28482',
-    24, '#2563eb',
-    65, '#7c3aed',
-  ];
-}
-
-function getDamageColorExpr() {
-  return [
-    'match',
-    ['get', 'damage'],
-    'Destroyed', '#dc2626',
-    'Major damage', '#f97316',
-    'Minor damage', '#eab308',
-    'Affected', '#8b5cf6',
-    'No damage', '#10b981',
-    '#64748b',
-  ];
-}
-
-function buildBlindStyle(round, pack) {
-  const palette = getPalette();
-  const base = structuredClone(state.baseStyle);
-  const isStarletMode = pack.mode !== 'world';
-
-  // Add Terrarium DEM source for real mountain / valley / coastal relief shading
-  base.sources['terrain-dem'] = {
-    type: 'raster-dem',
-    tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
-    encoding: 'terrarium',
-    tileSize: 256,
-    maxzoom: 15,
-  };
-
-  const filteredLayers = [];
-  let hillshadeInserted = false;
-
-  for (const layer of base.layers) {
-    if (layer.type === 'symbol') continue;
-    if (layer['source-layer'] === 'boundary') continue;
-
-    // In Starlet live modes, hide OpenMapTiles buildings so Starlet MVT layers shine.
-    if (isStarletMode && layer['source-layer'] === 'building') continue;
-
-    const l = structuredClone(layer);
-    const id = l.id || '';
-    const sl = l['source-layer'] || '';
-
-    if (l.type === 'background') {
-      l.paint = { 'background-color': palette.bg };
-    } else if (id === 'ne2_shaded') {
-      l.paint = { ...l.paint, 'raster-opacity': state.theme === 'dark' ? 0.25 : 0.45 };
-    } else if (sl === 'water') {
-      l.paint = { ...l.paint, 'fill-color': palette.water, 'fill-opacity': 0.96 };
-    } else if (sl === 'waterway') {
-      l.paint = { ...l.paint, 'line-color': palette.waterLine };
-    } else if (sl === 'park') {
-      if (l.type === 'fill') {
-        l.paint = {
-          ...l.paint,
-          'fill-color': palette.park,
-          'fill-opacity': isStarletMode ? 0.55 : 0.85,
-        };
-      } else if (l.type === 'line') {
-        l.paint = { ...l.paint, 'line-color': '#52b788', 'line-opacity': 0.55 };
-      }
-    } else if (sl === 'landcover') {
-      let lcColor = palette.grass;
-      if (id.includes('wood') || id.includes('forest')) lcColor = palette.wood;
-      else if (id.includes('sand')) lcColor = palette.sand;
-      else if (id.includes('wetland')) lcColor = palette.wetland;
-      else if (id.includes('ice')) lcColor = palette.ice;
-      l.paint = {
-        ...l.paint,
-        'fill-color': lcColor,
-        'fill-opacity': isStarletMode ? 0.45 : 0.8,
-      };
-    } else if (sl === 'landuse') {
-      let luColor = palette.residential;
-      if (id.includes('pitch') || id.includes('track')) luColor = palette.pitch;
-      else if (id.includes('school') || id.includes('hospital')) luColor = palette.civic;
-      l.paint = {
-        ...l.paint,
-        'fill-color': luColor,
-        'fill-opacity': isStarletMode ? 0.4 : 0.72,
-      };
-    } else if (sl === 'aeroway') {
-      if (l.type === 'fill') {
-        l.paint = { ...l.paint, 'fill-color': palette.aeroway, 'fill-opacity': 0.82 };
-      } else {
-        l.paint = { ...l.paint, 'line-color': '#475569' };
-      }
-    } else if (sl === 'transportation') {
-      const isRail = /rail|transit|ferry/.test(id);
-      const isMajor = /motorway|trunk|primary/.test(id);
-      if (l.type === 'line') {
-        l.paint = {
-          ...l.paint,
-          'line-color': isRail
-            ? palette.rail
-            : isMajor
-              ? palette.roadMajor
-              : palette.road,
-          'line-opacity': isStarletMode ? (isMajor ? 0.75 : 0.55) : 0.94,
-        };
-      } else if (l.type === 'fill') {
-        l.paint = { ...l.paint, 'fill-color': palette.road, 'fill-opacity': 0.7 };
-      }
-    } else if (sl === 'building') {
-      l.minzoom = Math.min(l.minzoom ?? 12, 12);
-      if (state.is3D) {
-        l.type = 'fill-extrusion';
-        l.paint = {
-          'fill-extrusion-color': palette.buildingRamp,
-          'fill-extrusion-opacity': 0.9,
-          'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
-          'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-        };
-      } else {
-        l.type = 'fill';
-        l.paint = {
-          'fill-color': palette.buildingRamp,
-          'fill-opacity': 0.92,
-          'fill-outline-color': palette.buildingEdge,
-        };
-      }
-    }
-
-    filteredLayers.push(l);
-
-    // Insert terrain hillshade right before transportation/buildings
-    if (!hillshadeInserted && sl === 'water') {
-      filteredLayers.push({
-        id: 'terrain-hillshade',
-        type: 'hillshade',
-        source: 'terrain-dem',
-        paint: {
-          'hillshade-exaggeration': state.theme === 'dark' ? 0.35 : 0.42,
-          'hillshade-shadow-color': palette.hillshadeShadow,
-          'hillshade-highlight-color': palette.hillshadeHighlight,
-        },
-      });
-      hillshadeInserted = true;
-    }
-  }
-
-  base.layers = filteredLayers;
-
-  if (isStarletMode && Array.isArray(round.starletLayers)) {
-    const starletBase = resolveStarletBase(pack.mode);
-    round.starletLayers.forEach((slCfg, idx) => {
-      const srcId = `starlet-src-${idx}`;
-      const prefix = `starlet-lyr-${idx}`;
-      base.sources[srcId] = {
-        type: 'vector',
-        tiles: [`${starletBase}/${encodeURIComponent(slCfg.dataset)}/{z}/{x}/{y}.mvt`],
-        minzoom: 0,
-        maxzoom: 14,
-      };
-
-      const polyFillColor = slCfg.heightColor ? getStarletHeightRamp() : slCfg.color;
-      if (slCfg.extrude && state.is3D) {
-        base.layers.push({
-          id: `${prefix}-extrude`,
-          type: 'fill-extrusion',
-          source: srcId,
-          'source-layer': 'layer0',
-          filter: ['match', ['geometry-type'], ['Polygon', 'MultiPolygon'], true, false],
-          paint: {
-            'fill-extrusion-color': polyFillColor,
-            'fill-extrusion-opacity': slCfg.opacity ?? 0.9,
-            'fill-extrusion-height': ['coalesce', ['to-number', ['get', 'height']], 8],
-            'fill-extrusion-base': 0,
-          },
-        });
-      } else {
-        base.layers.push({
-          id: `${prefix}-fill`,
-          type: 'fill',
-          source: srcId,
-          'source-layer': 'layer0',
-          filter: ['match', ['geometry-type'], ['Polygon', 'MultiPolygon'], true, false],
-          paint: {
-            'fill-color': polyFillColor,
-            'fill-opacity': slCfg.opacity ?? 0.82,
-            'fill-outline-color': 'rgba(15, 23, 42, 0.25)',
-          },
-        });
-      }
-
-      base.layers.push({
-        id: `${prefix}-line`,
-        type: 'line',
-        source: srcId,
-        'source-layer': 'layer0',
-        filter: ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': slCfg.color,
-          'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.5, 15, 4.5],
-          'line-opacity': slCfg.opacity ?? 0.92,
-        },
-      });
-
-      base.layers.push({
-        id: `${prefix}-point`,
-        type: 'circle',
-        source: srcId,
-        'source-layer': 'layer0',
-        filter: ['match', ['geometry-type'], ['Point', 'MultiPoint'], true, false],
-        paint: {
-          'circle-color': slCfg.damageColor ? getDamageColorExpr() : slCfg.color,
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 5.5],
-          'circle-opacity': slCfg.opacity ?? 0.95,
-          'circle-stroke-color': '#ffffff',
-          'circle-stroke-width': 1,
-        },
-      });
-    });
-  }
-
-  return base;
-}
-
-// ── Legend & Game Pips ───────────────────────────────────────────────────────
-function renderLegend(round, pack) {
-  const card = el('legendCard');
-  const items = [];
-  if (pack.mode === 'world') {
-    items.push({ label: 'Water', color: '#6ec1e4', kind: 'box' });
-    items.push({ label: 'Forest & Parks', color: '#88cf9e', kind: 'box' });
-    items.push({ label: 'Beaches / Desert', color: '#f5df9d', kind: 'box' });
-    items.push({ label: 'Highways', color: '#f59e0b', kind: 'line' });
-    items.push({ label: 'Rail / Ferry', color: '#7c3aed', kind: 'line' });
-    items.push({ label: 'Low-rise', color: state.theme === 'dark' ? '#64748b' : '#e6ccb2', kind: 'box' });
-    items.push({ label: 'Mid-rise', color: state.theme === 'dark' ? '#38bdf8' : '#f28482', kind: 'box' });
-    items.push({ label: 'Tall Towers', color: state.theme === 'dark' ? '#c084fc' : '#3a86ff', kind: 'box' });
-  } else {
-    items.push({ label: 'Water', color: '#6ec1e4', kind: 'box' });
-    items.push({ label: 'Highways', color: '#f59e0b', kind: 'line' });
-    (round.starletLayers || []).forEach((l) => {
-      if (l.heightColor) {
-        items.push({ label: `${l.label} (low→tall)`, color: '#2563eb', kind: 'box' });
-      } else if (l.damageColor) {
-        items.push({ label: 'Destroyed', color: '#dc2626', kind: 'round' });
-        items.push({ label: 'Major/Minor', color: '#f97316', kind: 'round' });
-        items.push({ label: 'No damage', color: '#10b981', kind: 'round' });
-      } else {
-        items.push({ label: l.label || l.dataset, color: l.color, kind: 'box' });
-      }
-    });
-  }
-
-  card.innerHTML = items
-    .map(
-      (it) =>
-        `<span class="legend-item"><i class="legend-swatch ${it.kind}" style="background:${it.color}"></i>${it.label}</span>`
-    )
-    .join('');
 }
 
 function renderRoundPips() {
@@ -526,17 +120,6 @@ function showToast(msg) {
   t.classList.remove('hidden');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
-}
-
-function createPinElement(color, label) {
-  const wrap = document.createElement('div');
-  wrap.style.cssText = `
-    width: 18px; height: 18px; border-radius: 50%;
-    background: ${color}; border: 3px solid #ffffff;
-    box-shadow: 0 0 0 2px ${color}, 0 4px 12px rgba(15,23,42,0.45);
-  `;
-  wrap.title = label || '';
-  return wrap;
 }
 
 function clearSearchZoneOnGuessMap() {
@@ -592,7 +175,7 @@ function updateHintButtonLabel(round) {
   const totalHints = round.hints ? round.hints.length : 0;
   if (state.hintsRevealed >= totalHints) {
     btn.disabled = true;
-    btn.textContent = 'All hints used for this round';
+    btn.textContent = totalHints === 0 ? 'No hints in this round' : 'All hints used for this round';
     return;
   }
   btn.disabled = false;
@@ -605,23 +188,31 @@ function updateHintButtonLabel(round) {
 }
 
 // ── Game Flow ────────────────────────────────────────────────────────────────
+function getAllPacks() {
+  return state.customPack ? [state.customPack, ...state.config.packs] : state.config.packs;
+}
+
 function renderPackButtons() {
   const nav = el('packSwitcher');
   nav.innerHTML = '';
-  state.config.packs.forEach((pack) => {
+  getAllPacks().forEach((pack) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `pack-btn${state.currentPack?.id === pack.id ? ' active' : ''}`;
-    btn.innerHTML = pack.badge
-      ? `<span>${pack.name}</span><span class="pack-badge">${pack.badge}</span>`
-      : `<span>${pack.name}</span>`;
+    if (pack.isCustom) {
+      btn.innerHTML = `<span>✨ ${pack.name}</span>`;
+    } else if (pack.badge) {
+      btn.innerHTML = `<span>${pack.name}</span><span class="pack-badge">${pack.badge}</span>`;
+    } else {
+      btn.innerHTML = `<span>${pack.name}</span>`;
+    }
     btn.addEventListener('click', () => startPack(pack.id, false));
     nav.appendChild(btn);
   });
 }
 
 function startPack(packId, forceRandom = false) {
-  const pack = state.config.packs.find((p) => p.id === packId) || state.config.packs[0];
+  const pack = getAllPacks().find((p) => p.id === packId) || state.config.packs[0];
   state.currentPack = pack;
   state.rounds = pickRounds(pack, forceRandom);
   state.roundIndex = 0;
@@ -656,7 +247,7 @@ function loadRound() {
   el('cluePrimary').textContent = round.clue;
   el('hintsList').innerHTML = '';
   updateHintButtonLabel(round);
-  renderLegend(round, pack);
+  renderLegend(el('legendCard'), round, pack, state.theme);
 
   el('guessPrompt').textContent = 'Click the map to place your pin';
   const submitBtn = el('submitGuessBtn');
@@ -671,7 +262,13 @@ function loadRound() {
     state.guessMap.setMinZoom(pack.guessMap.minZoom ?? 1);
   }
 
-  const blindStyle = buildBlindStyle(round, pack);
+  const blindStyle = buildBlindStyle(round, pack, {
+    baseStyle: state.baseStyle,
+    theme: state.theme,
+    is3D: state.is3D,
+    starletEndpoints: state.config.starletEndpoints,
+  });
+
   if (!state.blindMap) {
     state.blindMap = new maplibregl.Map({
       container: 'blindMap',
@@ -724,8 +321,7 @@ function submitGuess() {
   state.roundSubmitted = true;
   const guessCoords = [state.guessLngLat.lng, state.guessLngLat.lat];
   state.guessLngLat = null;
-  const submitBtn = el('submitGuessBtn');
-  submitBtn.disabled = true;
+  el('submitGuessBtn').disabled = true;
 
   const round = state.rounds[state.roundIndex];
   const pack = state.currentPack;
@@ -760,6 +356,14 @@ function showReveal(round, guessCoords, distKm, pts, emoji) {
   el('revealRoundLabel').textContent = `ROUND ${state.roundIndex + 1} · ${revealMoodText(pts)}`;
   el('revealLocationName').textContent = round.name;
   el('revealCountry').textContent = round.country;
+  const authorEl = el('revealAuthor');
+  const authorName = round.author || state.currentPack.author;
+  if (authorName) {
+    authorEl.textContent = `Contributed by ${authorName}`;
+    authorEl.classList.remove('hidden');
+  } else {
+    authorEl.classList.add('hidden');
+  }
   el('revealEmoji').textContent = emoji;
   el('revealPoints').textContent = `+${pts.toLocaleString()}`;
   el('revealDistance').textContent = `${formatDistance(distKm)} away`;
@@ -832,14 +436,16 @@ function advanceRound() {
 
 function buildShareText() {
   const pack = state.currentPack;
+  const maxTotal = state.rounds.length * MAX_SCORE_PER_ROUND;
   const emojis = state.results.map((r) => r.emoji).join('');
   const totalHints = state.results.reduce((acc, r) => acc + r.hintsUsed, 0);
   const hintLabel = totalHints === 0 ? 'no hints' : `${totalHints} hint${totalHints > 1 ? 's' : ''}`;
+  const playUrl = pack.isCustom ? window.location.href : 'https://starmap.cs.ucr.edu/starquest/';
   return [
-    `🛰️ StarQuest ${pack.name} — ${state.totalScore.toLocaleString()} / 25,000`,
+    `🛰️ StarQuest ${pack.name} — ${state.totalScore.toLocaleString()} / ${maxTotal.toLocaleString()}`,
     `${emojis} (${hintLabel})`,
     `Can you recognize places from colorful vector-tile geometry with zero labels?`,
-    `Play: https://starmap.cs.ucr.edu/starquest/`,
+    `Play: ${playUrl}`,
   ].join('\n');
 }
 
@@ -847,9 +453,11 @@ function showSummary() {
   state.guessLngLat = null;
   el('submitGuessBtn').disabled = true;
   const pack = state.currentPack;
+  const maxTotal = state.rounds.length * MAX_SCORE_PER_ROUND;
   el('summaryPackName').textContent = `${pack.name.toUpperCase()} COMPLETE`;
   el('summaryTotalScore').textContent = state.totalScore.toLocaleString();
-  el('summaryRank').textContent = rankForScore(state.totalScore);
+  document.querySelector('.summary-max').textContent = `/ ${maxTotal.toLocaleString()}`;
+  el('summaryRank').textContent = rankForScore(state.totalScore, maxTotal);
   el('summaryEmojiRow').textContent = state.results.map((r) => r.emoji).join(' ');
 
   const list = el('summaryRoundsList');
@@ -915,7 +523,12 @@ function toggle3D() {
   el('toggle3DBtn').classList.toggle('active', state.is3D);
   if (!state.blindMap) return;
   const round = state.rounds[state.roundIndex];
-  const style = buildBlindStyle(round, state.currentPack);
+  const style = buildBlindStyle(round, state.currentPack, {
+    baseStyle: state.baseStyle,
+    theme: state.theme,
+    is3D: state.is3D,
+    starletEndpoints: state.config.starletEndpoints,
+  });
   state.blindMap.setStyle(style);
   state.blindMap.easeTo({
     pitch: state.is3D ? round.pitch || 35 : 0,
@@ -931,8 +544,15 @@ function toggleTheme() {
   btn.classList.toggle('active', state.theme === 'dark');
   if (!state.blindMap) return;
   const round = state.rounds[state.roundIndex];
-  state.blindMap.setStyle(buildBlindStyle(round, state.currentPack));
-  renderLegend(round, state.currentPack);
+  state.blindMap.setStyle(
+    buildBlindStyle(round, state.currentPack, {
+      baseStyle: state.baseStyle,
+      theme: state.theme,
+      is3D: state.is3D,
+      starletEndpoints: state.config.starletEndpoints,
+    })
+  );
+  renderLegend(el('legendCard'), round, state.currentPack, state.theme);
 }
 
 function recenterBlindMap() {
@@ -958,14 +578,7 @@ async function copyText(text, okMsg) {
 
 async function bootstrap() {
   try {
-    // Fix Arabic / Hebrew / RTL label shaping in MapLibre guess & reveal maps
-    if (typeof maplibregl.setRTLTextPlugin === 'function') {
-      try {
-        maplibregl.setRTLTextPlugin(RTL_PLUGIN_URL, true);
-      } catch (e) {
-        console.warn('RTL plugin init skipped:', e);
-      }
-    }
+    initRTLPlugin();
 
     const [cfgRes, styleRes] = await Promise.all([
       fetch('challenges.json'),
@@ -974,9 +587,16 @@ async function bootstrap() {
     state.config = await cfgRes.json();
     state.baseStyle = await styleRes.json();
 
+    // Check URL for shared custom multi-round pack (#pack=...)
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    const encodedPack = hashParams.get('pack');
+    if (encodedPack) {
+      state.customPack = decodeCustomPack(encodedPack);
+    }
+
     el('toggle3DBtn').classList.toggle('active', state.is3D);
 
-    startPack('global', true);
+    startPack(state.customPack ? state.customPack.id : 'global', true);
     initGuessMap();
 
     el('hintBtn').addEventListener('click', revealHint);

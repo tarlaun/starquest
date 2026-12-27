@@ -983,6 +983,294 @@ body {
   font-size: 12px;
 }
 
+/* ── Create Button & Reveal Author ──────────────────────────────────────────── */
+.create-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-bright);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.15s ease;
+}
+
+.create-pill:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.reveal-author {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+/* ── StarQuest Studio (create.html) ─────────────────────────────────────────── */
+.studio-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reticle-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px dashed var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75);
+}
+
+.reticle-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 2px solid #ffffff;
+}
+
+.studio-search-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 410px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 6px 5px 12px;
+  box-shadow: var(--shadow);
+}
+
+.studio-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.studio-search-btn {
+  padding: 7px 13px;
+  border: none;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.round-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.round-tab-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.round-tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.add-round-btn {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--border-bright);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-round-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.studio-panel {
+  position: absolute;
+  top: 82px;
+  left: 14px;
+  z-index: 16;
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100dvh - 185px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.studio-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.studio-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.camera-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.danger-link {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.studio-panel-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.studio-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.studio-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0;
+}
+
+.studio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studio-field > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.studio-field small {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.studio-field input,
+.studio-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel-solid);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.studio-field input:focus,
+.studio-field textarea:focus {
+  border-color: var(--accent);
+}
+
+.studio-panel-footer {
+  padding: 11px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--panel);
+}
+
+.studio-publish-row,
+.studio-github-row {
+  display: flex;
+  gap: 8px;
+}
+
+.studio-publish-row .primary-btn {
+  flex: 1;
+}
+
+.github-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0f172a;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.github-btn:hover {
+  filter: brightness(1.15);
+}
+
+.studio-mini-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* ── Toast ──────────────────────────────────────────────────────────────────── */
 .toast {
   position: fixed;
@@ -1010,15 +1298,28 @@ body {
     gap: 8px;
   }
 
-  .pack-switcher {
+  .pack-switcher,
+  .studio-search-form {
     order: 3;
     width: 100%;
+    max-width: none;
   }
 
   .clue-card {
-    top: 122px;
+    top: 128px;
     left: 10px;
     width: calc(100vw - 20px);
+  }
+
+  .studio-panel {
+    top: 128px;
+    left: 10px;
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 300px);
+  }
+
+  .studio-row-2 {
+    grid-template-columns: 1fr;
   }
 
   .bottom-left-stack {

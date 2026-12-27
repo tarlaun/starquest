@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>StarQuest Studio — Create Custom Map Packs</title>
+  <meta name="description" content="Frame any spot on Earth with zero labels, write spatial clues, and share custom multi-round StarQuest challenge packs or submit to GitHub." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Full-bleed Blind Vector-Tile Canvas -->
+    <div id="studioMap" class="blind-map" aria-label="Studio map canvas"></div>
+
+    <!-- Center Crosshair Reticle (hidden during Player Preview) -->
+    <div id="studioReticle" class="studio-reticle" aria-hidden="true">
+      <div class="reticle-ring"></div>
+      <div class="reticle-dot"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <a href="index.html" class="home-pill" title="Back to StarQuest">&#8592; Play Game</a>
+        <div class="brand-title">
+          <img src="favicon.svg" alt="" class="brand-icon" />
+          <div>
+            <span class="brand-name">StarQuest Studio</span>
+            <span class="brand-sub">Create &amp; Share Packs</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="studio-search-form" id="searchForm">
+        <input
+          type="search"
+          id="searchInput"
+          class="studio-search-input"
+          placeholder="Search city or landmark (e.g. Kyoto, Petra, Rotterdam)..."
+          aria-label="Search city or landmark"
+        />
+        <button type="submit" class="studio-search-btn" id="searchBtn">Find</button>
+      </form>
+
+      <div class="hud-stats">
+        <div class="round-tabs" id="roundTabs" aria-label="Pack rounds"></div>
+        <button type="button" class="add-round-btn" id="addRoundBtn" title="Add another round (up to 5)">+ Round</button>
+        <button type="button" class="ctrl-btn preview-toggle-btn" id="previewToggleBtn" title="Test how players see this round">
+          Test View
+        </button>
+      </div>
+    </header>
+
+    <!-- Left Studio Editor Card -->
+    <aside class="studio-panel" id="studioPanel">
+      <div class="studio-panel-header">
+        <span class="clue-badge" id="studioRoundBadge">✏️ ROUND 1 SETUP</span>
+        <div class="studio-header-actions">
+          <span class="camera-pill" id="cameraReadout">0.00, 0.00 · z13.5</span>
+          <button type="button" class="danger-link hidden" id="removeRoundBtn" title="Delete this round">Remove</button>
+        </div>
+      </div>
+
+      <div class="studio-panel-body">
+        <div class="studio-row-2">
+          <label class="studio-field">
+            <span>Pack Name</span>
+            <input type="text" id="packNameInput" maxlength="55" placeholder="e.g. Coastal Cities" />
+          </label>
+          <label class="studio-field">
+            <span>Your Name / @GitHub</span>
+            <input type="text" id="authorInput" maxlength="38" placeholder="optional credit" />
+          </label>
+        </div>
+
+        <div class="studio-divider"></div>
+
+        <div class="studio-row-2">
+          <label class="studio-field">
+            <span>Location Name *</span>
+            <input type="text" id="locNameInput" maxlength="70" placeholder="e.g. Eixample, Barcelona" />
+          </label>
+          <label class="studio-field">
+            <span>Country / Region *</span>
+            <input type="text" id="countryInput" maxlength="50" placeholder="e.g. Spain" />
+          </label>
+        </div>
+
+        <label class="studio-field">
+          <span>Main Clue * <small>(don't name the city!)</small></span>
+          <textarea id="clueInput" rows="2" maxlength="240" placeholder="Describe coastlines, parks, river bends, or building shapes..."></textarea>
+        </label>
+
+        <div class="studio-row-2">
+          <label class="studio-field">
+            <span>Hint 1 <small>(Region)</small></span>
+            <input type="text" id="hint1Input" maxlength="160" placeholder="e.g. Northeast Spain coast..." />
+          </label>
+          <label class="studio-field">
+            <span>Hint 2 <small>(Search Zone)</small></span>
+            <input type="text" id="hint2Input" maxlength="160" placeholder="e.g. Catalonia — inland from port..." />
+          </label>
+        </div>
+
+        <label class="studio-field">
+          <span>Fun Fact <small>(shown after guess)</small></span>
+          <input type="text" id="factInput" maxlength="220" placeholder="Interesting geographic or urban detail..." />
+        </label>
+      </div>
+
+      <div class="studio-panel-footer">
+        <div class="studio-publish-row">
+          <button type="button" class="primary-btn" id="copyLinkBtn">🔗 Copy Playable Link</button>
+          <button type="button" class="secondary-btn" id="playPackBtn">▶ Play Now</button>
+        </div>
+        <div class="studio-github-row">
+          <button type="button" class="github-btn" id="submitGithubBtn">🐙 Submit to Official Game (GitHub)</button>
+          <button type="button" class="secondary-btn" id="copyJsonBtn" title="Copy challenges.json snippet for a PR">Copy JSON</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Player Test Preview Card (shown only when "Test View" is active) -->
+    <aside class="clue-card hidden" id="previewClueCard">
+      <div class="clue-header">
+        <div class="mission-title-wrap">
+          <span class="clue-badge" id="previewBadge">🧭 PLAYER PREVIEW</span>
+        </div>
+        <span class="max-pts-pill">5,000 pts max</span>
+      </div>
+      <div class="clue-body">
+        <p class="clue-primary" id="previewClueText">—</p>
+        <div class="hints-list" id="previewHintsList"></div>
+      </div>
+    </aside>
+
+    <!-- Bottom-Left: Legend + Map Controls -->
+    <div class="bottom-left-stack">
+      <div class="legend-card" id="legendCard" aria-label="Map color legend"></div>
+      <div class="map-controls">
+        <button type="button" class="ctrl-btn active" id="toggle3DBtn" title="Toggle 3D buildings">3D</button>
+        <button type="button" class="ctrl-btn" id="toggleThemeBtn" title="Switch Light / Dark mode">Dark Mode</button>
+      </div>
+    </div>
+
+    <!-- Bottom-Right: Live Search Zone Preview Minimap -->
+    <section class="guess-dock" id="guessDock" aria-label="Target & Search Zone preview">
+      <div class="guess-dock-header">
+        <span class="guess-prompt" id="studioMiniPrompt">Target pin &amp; Hint 2 search zone</span>
+        <button type="button" class="expand-btn" id="expandMapBtn" title="Expand / collapse preview map">&#x2922;</button>
+      </div>
+      <div class="guess-map-wrap" id="guessMapContainer">
+        <div id="miniMap" class="guess-map"></div>
+      </div>
+      <div class="guess-dock-footer studio-mini-note">
+        Pan &amp; zoom main map to frame • Click minimap to jump anywhere
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script type="module" src="create.js"></script>
+</body>
+</html>

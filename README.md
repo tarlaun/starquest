@@ -18,6 +18,7 @@ StarQuest is an interactive, open-source spatial deduction game built for the **
   - **Global** — 5-round global challenge drawn from 50 iconic cities and landforms rendered with label-free OpenFreeMap Liberty landcover, Mapzen Terrarium 3D terrain hillshade, and height-colored 3D building extrusions.
   - **Starlet Live: LA** — Streamed live from `starmap.cs.ucr.edu/demo/t/` (`la_buildings`, `la_fire_damage`, `la_fire_history`, `la_metro_lines`, `la_metro_stations`, `la_parks`, `la_bikeways`, `la_quakes`).
 - **Zero-Label Spatial Lens** — Strips all `symbol` and `boundary` layers at runtime so you read pure footprints, landcover, terrain relief, and transit geometry.
+- **StarQuest Studio (`create.html`)** — Click **`+ Create`** in the top bar to frame 1–5 custom rounds on the live blind map, preview the Search Zone circle, share an instant playable `#pack=...` link, or submit directly to [GitHub](https://github.com/tarlaun/starquest).
 - **Two-Stage Catalyst Hints** — Hint 1 reveals a geographic clue (`-300` max pts); Hint 2 highlights an interactive Search Zone circle directly on the guess minimap (`-400` max pts).
 - **Shareable Result Cards** — Wordle-style emoji grid and score summary (`X / 25,000`) ready to paste onto LinkedIn or X.
 - **RTL Label Support & Zero Build Step** — Uses `@mapbox/mapbox-gl-rtl-text` on the guess/reveal maps and runs purely on HTML, CSS, vanilla ES modules, and MapLibre GL JS.
