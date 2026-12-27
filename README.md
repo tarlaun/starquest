@@ -14,8 +14,8 @@ StarQuest is an interactive, open-source spatial deduction game built for the **
 
 ## Features
 
-- **2 Playable Packs (35 Rounds Total)**
-  - **Global** — 5-round global challenge drawn from 30 iconic cities and landforms rendered with label-free OpenFreeMap Liberty landcover, Mapzen Terrarium 3D terrain hillshade, and height-colored 3D building extrusions.
+- **2 Playable Packs (55 Rounds Total)**
+  - **Global** — 5-round global challenge drawn from 50 iconic cities and landforms rendered with label-free OpenFreeMap Liberty landcover, Mapzen Terrarium 3D terrain hillshade, and height-colored 3D building extrusions.
   - **Starlet Live: LA** — Streamed live from `starmap.cs.ucr.edu/demo/t/` (`la_buildings`, `la_fire_damage`, `la_fire_history`, `la_metro_lines`, `la_metro_stations`, `la_parks`, `la_bikeways`, `la_quakes`).
 - **Zero-Label Spatial Lens** — Strips all `symbol` and `boundary` layers at runtime so you read pure footprints, landcover, terrain relief, and transit geometry.
 - **Two-Stage Catalyst Hints** — Hint 1 reveals a geographic clue (`-300` max pts); Hint 2 highlights an interactive Search Zone circle directly on the guess minimap (`-400` max pts).

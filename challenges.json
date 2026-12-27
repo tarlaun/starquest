@@ -530,6 +530,346 @@
           ],
           "fact": "Sub-arctic coastal cities show sparse, low-rise footprint densities framed by jagged lava coastlines and harbor breakwaters.",
           "starletCode": "starlet.render(dataset='is_reykjavik', bbox=[-21.98, 64.12, -21.90, 64.17], z=13)"
+        },
+        {
+          "id": "london-isle-of-dogs",
+          "name": "Canary Wharf & Isle of Dogs, London",
+          "country": "United Kingdom",
+          "center": [-0.0195, 51.503],
+          "zoom": 13.6,
+          "minZoom": 11.0,
+          "pitch": 35,
+          "bearing": 0,
+          "clue": "A cluster of tall blue-violet skyscrapers rising inside rectangular dock basins surrounded by a giant U-shaped river loop.",
+          "hints": [
+            "Western Europe: Eastern financial district along a major tidal river in England's capital.",
+            "Search Zone: East London — inside the big southern bend of the River Thames."
+          ],
+          "fact": "Historic shipping dock polygons enclosed by a dramatic Thames meander give Canary Wharf a distinct vertical-meets-water signature.",
+          "starletCode": "starlet.render(dataset='uk_london', bbox=[-0.04, 51.48, 0.01, 51.52], z=14)"
+        },
+        {
+          "id": "chicago-loop",
+          "name": "The Loop & Grant Park, Chicago",
+          "country": "USA",
+          "center": [-87.6244, 41.8827],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 40,
+          "bearing": 0,
+          "clue": "Tall skyscrapers packed inside a crisp orthogonal rail loop beside a straight freshwater shoreline and wide lakefront parks.",
+          "hints": [
+            "North America: Major Great Lakes metropolis on the southwestern shore of Lake Michigan.",
+            "Search Zone: Downtown Chicago — look where the branching river meets the lakefront."
+          ],
+          "fact": "Elevated rail loops, straight lakefill parks, and dense supertall footprints make downtown Chicago unmistakable from above.",
+          "starletCode": "starlet.render(dataset='us_chicago', extrude='height', z=14)"
+        },
+        {
+          "id": "tehran-milad",
+          "name": "Milad & Northern Foothills, Tehran",
+          "country": "Iran",
+          "center": [51.3753, 35.7448],
+          "zoom": 13.3,
+          "minZoom": 10.8,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A vast, dense city grid climbing straight into steep northern mountain ridges sliced by parallel east-west expressways.",
+          "hints": [
+            "Western Asia: High-altitude Middle Eastern capital sitting just south of the Alborz Mountains.",
+            "Search Zone: Northern Iran — look south of the Caspian Sea along the mountain wall."
+          ],
+          "fact": "Terrain hillshading clearly shows the dramatic Alborz mountain front halting urban growth along the northern edge of Tehran.",
+          "starletCode": "starlet.render(dataset='ir_tehran', bbox=[51.32, 35.70, 51.44, 35.79], z=13)"
+        },
+        {
+          "id": "marrakech-medina",
+          "name": "Medina & Royal Gardens, Marrakech",
+          "country": "Morocco",
+          "center": [-7.9891, 31.6258],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 20,
+          "bearing": 0,
+          "clue": "An ultra-dense labyrinth of tiny courtyard blocks right beside giant square walled orchard gardens in dry terrain.",
+          "hints": [
+            "North Africa: Historic inland imperial city northwest of the High Atlas Mountains.",
+            "Search Zone: Central Morocco — look south of Casablanca and inland from Essaouira."
+          ],
+          "fact": "The abrupt geometry shift between medieval medina alleys and vast geometric Menara/Agdal gardens is striking in vector footprints.",
+          "starletCode": "starlet.render(dataset='ma_marrakech', bbox=[-8.02, 31.60, -7.96, 31.65], z=14)"
+        },
+        {
+          "id": "bangkok-rattanakosin",
+          "name": "Grand Palace & Chao Phraya Bend, Bangkok",
+          "country": "Thailand",
+          "center": [100.4913, 13.751],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A wide curving river lined with walled palace grounds, dense low-rise blocks, and narrow canals branching inland.",
+          "hints": [
+            "Southeast Asia: River delta capital just north of the Gulf of Thailand.",
+            "Search Zone: Central Thailand — look along the historic eastern bend of the Chao Phraya."
+          ],
+          "fact": "Historic canals (klongs) and large walled royal/temple compounds stand out cleanly inside Bangkok's sprawling river delta.",
+          "starletCode": "starlet.render(dataset='th_bangkok', bbox=[100.47, 13.73, 100.52, 13.77], z=14)"
+        },
+        {
+          "id": "vienna-ringstrasse",
+          "name": "Ringstraße & Innere Stadt, Vienna",
+          "country": "Austria",
+          "center": [16.3738, 48.2082],
+          "zoom": 13.9,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A polygonal boulevard ring wrapping an irregular medieval center beside a straight canal and palace parks.",
+          "hints": [
+            "Central Europe: Capital city along the Danube River near the eastern edge of the Alps.",
+            "Search Zone: Northeastern Austria — west of the Slovakian border."
+          ],
+          "fact": "Replacing 19th-century city walls with the Ringstraße boulevard left a crisp hexagonal ring around Vienna's historic core.",
+          "starletCode": "starlet.render(dataset='at_vienna', bbox=[16.35, 48.19, 16.40, 48.23], z=14)"
+        },
+        {
+          "id": "berlin-tiergarten",
+          "name": "Tiergarten & Spree Bend, Berlin",
+          "country": "Germany",
+          "center": [13.362, 52.5145],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A huge rectangular central forest park sliced by a straight east-west avenue and roundabout next to winding river bends.",
+          "hints": [
+            "Central Europe: Capital city in northeastern Germany crossed by the Spree River.",
+            "Search Zone: Central Berlin — look between the Victory Column roundabout and the Brandenburg Gate."
+          ],
+          "fact": "Large urban forests and wide historic rail corridors create unmistakable green-and-purple arteries across central Berlin.",
+          "starletCode": "starlet.render(dataset='de_berlin', bbox=[13.32, 52.49, 13.40, 52.54], z=14)"
+        },
+        {
+          "id": "seattle-elliott-bay",
+          "name": "Elliott Bay & Seattle Center, Seattle",
+          "country": "USA",
+          "center": [-122.3493, 47.6205],
+          "zoom": 13.5,
+          "minZoom": 11.0,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A narrow city peninsula pinched between an ocean harbor bay and an inland urban lake, with angled grids colliding downtown.",
+          "hints": [
+            "Pacific Northwest: Port city on Puget Sound between the Olympic and Cascade ranges.",
+            "Search Zone: Western Washington — look south of Lake Union along Elliott Bay."
+          ],
+          "fact": "Early rival land claims gave downtown Seattle colliding street-grid orientations easily spotted in label-free road layers.",
+          "starletCode": "starlet.render(dataset='us_seattle', bbox=[-122.37, 47.60, -122.32, 47.64], z=14)"
+        },
+        {
+          "id": "toronto-harbourfront",
+          "name": "Downtown & Harbour Islands, Toronto",
+          "country": "Canada",
+          "center": [-79.3802, 43.635],
+          "zoom": 13.1,
+          "minZoom": 10.8,
+          "pitch": 35,
+          "bearing": 0,
+          "clue": "Tall downtown skyscrapers along a straight lakeshore facing a crescent chain of green harbor islands with a tiny runway.",
+          "hints": [
+            "North America: Largest Canadian city on the northwestern shore of Lake Ontario.",
+            "Search Zone: Southern Ontario — look across Toronto Harbour toward the island airport."
+          ],
+          "fact": "Seeing a full commercial airport runway perched on a thin harbor island right beside skyscrapers makes Toronto stand out.",
+          "starletCode": "starlet.render(dataset='ca_toronto', extrude='height', z=13)"
+        },
+        {
+          "id": "auckland-waitemata",
+          "name": "Waitematā Harbour & Mount Eden, Auckland",
+          "country": "New Zealand",
+          "center": [174.7633, -36.858],
+          "zoom": 13.1,
+          "minZoom": 10.8,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A narrow urban land bridge pinched between two harbors, dotted with green circular volcanic cone parks.",
+          "hints": [
+            "Oceania: Largest city in northern New Zealand, built on a volcanic isthmus.",
+            "Search Zone: North Island — look between Waitematā and Manukau Harbours."
+          ],
+          "fact": "Hillshading highlights Auckland's volcanic cones rising like green islands across its suburban street network.",
+          "starletCode": "starlet.render(dataset='nz_auckland', bbox=[174.72, -36.90, 174.80, -36.82], z=13)"
+        },
+        {
+          "id": "cusco-historic",
+          "name": "Historic Core & Sacsayhuamán, Cusco",
+          "country": "Peru",
+          "center": [-71.9785, -13.5167],
+          "zoom": 13.9,
+          "minZoom": 11.2,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "Tight mountain-valley blocks nestled beneath steep forested ridges and zigzag hillside terraces.",
+          "hints": [
+            "South America: High-Andean historic Inca capital in southeastern Peru (~3,400 m elevation).",
+            "Search Zone: Sacred Valley region — northwest of Lake Titicaca."
+          ],
+          "fact": "Terrain shading captures the steep Andean bowl enclosing Cusco's historic plaza grid and hillside fortress.",
+          "starletCode": "starlet.render(dataset='pe_cusco', bbox=[-72.00, -13.54, -71.95, -13.50], z=14)"
+        },
+        {
+          "id": "dubrovnik-oldtown",
+          "name": "Walled Old Town, Dubrovnik",
+          "country": "Croatia",
+          "center": [18.1088, 42.6412],
+          "zoom": 14.2,
+          "minZoom": 11.4,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A compact fortified peninsula jutting into the sea across from a forested island, backed by steep coastal cliffs.",
+          "hints": [
+            "Southeastern Europe: Southern Adriatic coast of Dalmatia.",
+            "Search Zone: Southern Croatia — look near Lokrum Island northwest of Montenegro."
+          ],
+          "fact": "Limestone ramparts and tiny dense pedestrian alleys contrast sharply with the steep Adriatic coastline behind them.",
+          "starletCode": "starlet.render(dataset='hr_dubrovnik', bbox=[18.08, 42.62, 18.13, 42.66], z=14)"
+        },
+        {
+          "id": "agra-tajmahal",
+          "name": "Taj Mahal & Yamuna Bend, Agra",
+          "country": "India",
+          "center": [78.0421, 27.1751],
+          "zoom": 14.0,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A crisp symmetrical four-part rectangular garden and square monument sitting directly on a sweeping sandy river bend.",
+          "hints": [
+            "South Asia: Northern Indian plains along the Yamuna River, southeast of Delhi.",
+            "Search Zone: Western Uttar Pradesh — look along the southern bank of the Yamuna bend."
+          ],
+          "fact": "Symmetrical Mughal garden geometry and sandy river bars make the Yamuna riverfront unmistakably clear.",
+          "starletCode": "starlet.render(dataset='in_agra', bbox=[78.02, 27.16, 78.06, 27.19], z=14)"
+        },
+        {
+          "id": "mumbai-colaba",
+          "name": "Marine Drive & Nariman Point, Mumbai",
+          "country": "India",
+          "center": [72.8235, 18.9322],
+          "zoom": 13.4,
+          "minZoom": 10.8,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A sweeping C-shaped coastal boulevard curving around an Arabian Sea bay on a narrow southern peninsula tip.",
+          "hints": [
+            "South Asia: India's financial capital on the western Konkan coast.",
+            "Search Zone: Maharashtra coast — look at the southern tip of Mumbai's island peninsula."
+          ],
+          "fact": "Large colonial cricket ovals sit directly behind Marine Drive's sweeping curve and Nariman Point's tower cluster.",
+          "starletCode": "starlet.render(dataset='in_mumbai', bbox=[72.80, 18.90, 72.85, 18.96], z=13)"
+        },
+        {
+          "id": "montsaintmichel-bay",
+          "name": "Mont-Saint-Michel Tidal Island",
+          "country": "France",
+          "center": [-1.5115, 48.636],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 30,
+          "bearing": 0,
+          "clue": "A lone circular rocky islet sitting inside vast sandy tidal flats, linked to flat farmland by one straight bridge-causeway.",
+          "hints": [
+            "Western Europe: Tidal bay on the English Channel coast between Normandy and Brittany.",
+            "Search Zone: Northwestern France — look at the southern corner of the Gulf of Saint-Malo."
+          ],
+          "fact": "Beach/sand landcover and a single narrow causeway line isolate the circular tidal abbey island cleanly.",
+          "starletCode": "starlet.render(dataset='fr_normandy', bbox=[-1.54, 48.61, -1.48, 48.66], z=14)"
+        },
+        {
+          "id": "lasvegas-strip",
+          "name": "The Strip & Resort Corridor, Las Vegas",
+          "country": "USA",
+          "center": [-115.1728, 36.1147],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 35,
+          "bearing": 0,
+          "clue": "Enormous resort building footprints and artificial blue pools lined up along one desert boulevard beside major runways.",
+          "hints": [
+            "US Southwest: Desert valley city in southern Nevada surrounded by arid mountain ranges.",
+            "Search Zone: Clark County — look immediately northwest of Harry Reid Airport."
+          ],
+          "fact": "Mega-resort footprints dwarf ordinary city blocks and sit right next to airport runways in the Mojave Desert.",
+          "starletCode": "starlet.render(dataset='us_vegas', bbox=[-115.20, 36.09, -115.14, 36.14], z=14)"
+        },
+        {
+          "id": "copenhagen-christianshavn",
+          "name": "Christianshavn & Inner Harbour, Copenhagen",
+          "country": "Denmark",
+          "center": [12.589, 55.6738],
+          "zoom": 13.8,
+          "minZoom": 11.2,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "Zigzagging star-fortress moats and green ramparts facing narrow harbor islands across a straight Baltic channel.",
+          "hints": [
+            "Northern Europe: Danish capital on the eastern coast of Zealand facing Sweden across the Øresund.",
+            "Search Zone: Eastern Denmark — look opposite Malmö across the Øresund strait."
+          ],
+          "fact": "17th-century zigzagging bastion moats create unmistakable sawtooth water polygons along the harbor.",
+          "starletCode": "starlet.render(dataset='dk_copenhagen', bbox=[12.56, 55.65, 12.62, 55.70], z=14)"
+        },
+        {
+          "id": "taipei-101",
+          "name": "Xinyi District & Basin, Taipei",
+          "country": "Taiwan",
+          "center": [121.5645, 25.0339],
+          "zoom": 13.5,
+          "minZoom": 10.8,
+          "pitch": 40,
+          "bearing": 0,
+          "clue": "A cluster of tall skyscrapers rising inside a flat grid next to a winding river and steep forested mountains.",
+          "hints": [
+            "East Asia: Northern basin capital of Taiwan, ringed by subtropical hills.",
+            "Search Zone: Northern Taiwan — look along the Keelung and Tamsui river basin."
+          ],
+          "fact": "3D extrusions and Terrarium hillshade together frame Taipei's tall towers against the nearby forested foothills.",
+          "starletCode": "starlet.render(dataset='tw_taipei', extrude='height', z=14)"
+        },
+        {
+          "id": "gibraltar-rock",
+          "name": "Rock of Gibraltar & Strait",
+          "country": "Gibraltar",
+          "center": [-5.349, 36.1408],
+          "zoom": 13.5,
+          "minZoom": 11.0,
+          "pitch": 35,
+          "bearing": 0,
+          "clue": "A towering steep limestone peninsula ridge with a single airport runway slicing straight across its narrow sandy neck.",
+          "hints": [
+            "Western Mediterranean: Narrow strait separating southern Spain from North Africa.",
+            "Search Zone: Strait of Gibraltar — look east of Algeciras Bay."
+          ],
+          "fact": "Few places on Earth pack a 426-meter sea cliff, a dense harbor town, and a cross-border runway into one frame.",
+          "starletCode": "starlet.render(dataset='gi_gibraltar', bbox=[-5.37, 36.11, -5.32, 36.16], z=14)"
+        },
+        {
+          "id": "neworleans-frenchquarter",
+          "name": "French Quarter & Crescent Bend, New Orleans",
+          "country": "USA",
+          "center": [-90.064, 29.9584],
+          "zoom": 13.7,
+          "minZoom": 11.0,
+          "pitch": 25,
+          "bearing": 0,
+          "clue": "A sharp crescent bend of a massive river hugging a dense square historic grid, bordered to the north by a huge lake.",
+          "hints": [
+            "US Gulf Coast: Port city in southern Louisiana between Lake Pontchartrain and the Mississippi River.",
+            "Search Zone: Southeastern Louisiana — look at the tight river bend south of Lake Pontchartrain."
+          ],
+          "fact": "That sharp crescent curve of the Mississippi River is literally why New Orleans is nicknamed the Crescent City.",
+          "starletCode": "starlet.render(dataset='us_nola', bbox=[-90.09, 29.93, -90.03, 29.98], z=14)"
         }
       ]
     },
